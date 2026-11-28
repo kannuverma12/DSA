@@ -9,7 +9,7 @@ An optimised rewrite of `com.kv.lc`, grouped by **interview pattern** instead of
 ```bash
 # The project's Lombok 1.16 does not run on JDK 17, so build with JDK 8:
 export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)
-mvn -o -q compile && java -cp target/classes com.kv.lcoptimized.common.RunAll
+mvn -o -q compile && java -cp target/classes com.kv.lcoptimized.RunAll
 # -> Ran 140 programs: 598 checks passed, 0 checks failed, 0 programs broken
 ```
 
