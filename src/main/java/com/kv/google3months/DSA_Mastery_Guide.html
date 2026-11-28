@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Mastery Guide</title>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('dsa-theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f0e8; --card:#faf8f2; --ink:#2c3235; --muted:#667074; --line:#dcd7c9;
+  --accent:#3b7f7a; --accent-soft:#dfece8; --on-accent:#ffffff;
+  --good:#3f7d53; --good-soft:#e1eedd;
+  --warn:#9a6a2c; --warn-soft:#f5ead2;
+  --bad:#a4493f; --bad-soft:#f4e0da;
+  --code-bg:#ece8dc; --code-ink:#2c3235;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1b2024; --card:#232a30; --ink:#d9dfe2; --muted:#98a4aa; --line:#323b42;
+  --accent:#7cc3ba; --accent-soft:#25383a; --on-accent:#14201f;
+  --good:#9bd0a5; --good-soft:#243529;
+  --warn:#e0be82; --warn-soft:#3a3223;
+  --bad:#e5a095; --bad-soft:#3a2926;
+  --code-bg:#1a1f23; --code-ink:#d3dade;
+}
+body,.card,details,pre,.tablewrap,nav.top,nav.top a,.search{transition:background-color .25s,color .25s,border-color .25s}
+#theme-toggle{flex:none;position:sticky;right:0;margin-left:6px;border:1px solid var(--line);background:var(--accent);color:var(--on-accent);
+  border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;cursor:pointer}
+nav.top{display:flex;align-items:center}
+nav.top a{flex:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+header.hero{padding:28px 16px 18px;max-width:860px;margin:0 auto}
+header.hero h1{font-size:1.9rem;line-height:1.2;margin:0 0 8px}
+header.hero p{color:var(--muted);margin:0}
+nav.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:8px 12px}
+nav.top a{display:inline-block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:6px 12px;margin-right:6px;font-size:.85rem}
+nav.top a:active{background:var(--accent-soft)}
+main{max-width:860px;margin:0 auto;padding:0 16px 80px}
+section{margin-top:34px}
+h2{font-size:1.45rem;margin:0 0 6px;padding-top:6px;border-top:3px solid var(--accent)}
+h3{font-size:1.15rem;margin:22px 0 6px}
+h4{font-size:1rem;margin:16px 0 4px;color:var(--accent)}
+p{margin:8px 0}
+.lead{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.tip,.warn,.good,.bad{border-radius:12px;padding:10px 14px;margin:12px 0;border-left:5px solid}
+.tip{background:var(--accent-soft);border-color:var(--accent)}
+.warn{background:var(--warn-soft);border-color:var(--warn)}
+.good{background:var(--good-soft);border-color:var(--good)}
+.bad{background:var(--bad-soft);border-color:var(--bad)}
+.tip b:first-child,.warn b:first-child,.good b:first-child,.bad b:first-child{display:block;margin-bottom:2px}
+pre{background:var(--code-bg);color:var(--code-ink);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;
+  font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font:0.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code-bg);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0;font-size:inherit}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent-soft);position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0}
+details>summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;gap:8px;align-items:flex-start}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";color:var(--accent);flex:none;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+details>.body{padding:0 14px 14px}
+.tag{display:inline-block;font-size:.72rem;border-radius:999px;padding:1px 8px;margin:0 4px 2px 0;background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap}
+.tag.g{background:var(--good-soft);color:var(--good)}
+.q{display:inline-block;font:600 .78rem ui-monospace,Menlo,monospace;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin:1px 2px;white-space:nowrap}
+.search{width:100%;padding:10px 12px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:8px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 52px;position:relative;margin:10px 0}
+.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);
+  display:flex;align-items:center;justify-content:center;font-weight:700}
+.chk li{list-style:none;margin-left:-22px}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.chk input{margin-top:6px;transform:scale(1.25)}
+.plain{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0 12px}
+.plain .row{margin:6px 0}
+.plain .k{display:inline-block;min-width:92px;font-weight:700;color:var(--accent)}
+.trace{border-left:4px solid var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.legend span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.82rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>DSA Mastery Guide</h1>
+  <div class="tip"><b>This is the reference book.</b>For the day-by-day training plan, spaced-revision tracker and template drills, open <a href="DSA_Training_Playbook.html">DSA_Training_Playbook.html</a>. Train there; look things up here.</div>
+  <p>How to look at <i>any</i> problem and know where to start. Built from your <b>google3months</b> list (248 problems) – every example points to a real file in that folder, like <span class="q">Q042</span> = <code>Q042_LC0560_SubarraySumEqualsK</code>.</p>
+</header>
+
+<nav class="top" id="nav">
+  <a href="#mindset">Mindset</a>
+  <a href="#framework">Framework</a>
+  <a href="#constraints">Constraints</a>
+  <a href="#signals">Signals→Pattern</a>
+  <a href="#patterns">Patterns</a>
+  <a href="#dp">DP deep-dive</a>
+  <a href="#hidden">Hidden tricks</a>
+  <a href="#walk">Walkthroughs</a>
+  <a href="#mymap">Your list map</a>
+  <a href="#edge">Edge cases</a>
+  <a href="#plan">Practice plan</a>
+  <a href="#quiz">Self-quiz</a>
+  <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme">🌙 Dark</button>
+</nav>
+
+<main>
+
+<!-- ============================================================ -->
+<section id="mindset">
+<h2>1. The mindset: there are only ~15 ideas</h2>
+<p class="lead">Nobody solves 3000 LeetCode problems from scratch. Experts have a small toolbox of patterns and a fast way of matching a problem to a tool. Mastery = <b>recognition + execution</b>.</p>
+
+<div class="card">
+<b>Every problem is one of these three jobs</b>
+<ol>
+  <li><b>Find / pick something</b> (a value, index, pair, subarray) → search, hashing, two pointers, sliding window, binary search.</li>
+  <li><b>Count / optimize something</b> (max, min, number of ways) → DP, greedy, heap, prefix sums.</li>
+  <li><b>Generate / explore all</b> (all subsets, all paths, is it reachable) → backtracking, BFS/DFS, graph algorithms.</li>
+</ol>
+</div>
+
+<div class="tip"><b>The single most important habit</b>
+Before coding, always say out loud: <i>"The brute force is ___ with complexity ___. It is slow because it ___ repeatedly. I can remove that repeated work using ___."</i> Almost every optimal solution is "brute force minus repeated work". The repeated-work remover is the pattern: hash map (remember), prefix sum (remember sums), DP (remember sub-answers), heap (remember best), monotonic stack (remember candidates), sorting + two pointers (remember order).</div>
+
+<h3>The 4 ways to remove repeated work</h3>
+<div class="tablewrap"><table>
+<tr><th>Source of waste</th><th>Fix</th><th>Example from your list</th></tr>
+<tr><td>Searching for a partner element again and again</td><td>Hash map: O(n) → O(1) lookup</td><td><span class="q">Q042</span> Subarray Sum = K, <span class="q">Q006</span> Longest Consecutive</td></tr>
+<tr><td>Re-adding the same range of numbers</td><td>Prefix sums / sliding window</td><td><span class="q">Q021</span> Contiguous Array, <span class="q">Q176</span> Min Size Subarray</td></tr>
+<tr><td>Solving the same sub-problem in different branches</td><td>Memoization / DP</td><td><span class="q">Q207</span> Coin Change, <span class="q">Q224</span> Word Break</td></tr>
+<tr><td>Checking every candidate when order or monotonicity exists</td><td>Sort + two pointers, binary search, monotonic stack</td><td><span class="q">Q003</span> 3Sum, <span class="q">Q016</span> Daily Temperatures</td></tr>
+</table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="framework">
+<h2>2. A 9-step framework for any problem</h2>
+<p class="lead">Follow this in interviews <i>and</i> in practice. It stops you from freezing and from coding too early.</p>
+<ol class="steps">
+ <li><b>Restate &amp; clarify.</b> Inputs, outputs, ranges, duplicates, negatives, sorted?, empty?, can I modify input? Return value vs. in-place?</li>
+ <li><b>Read the constraints.</b> <code>n ≤ 10^5</code> means you need O(n log n) or better. See the table in section 3. Constraints are the biggest hint you get for free.</li>
+ <li><b>Work 2–3 examples by hand</b> including a tiny one and an edge case. Notice what <i>you</i> do mentally – that's the algorithm.</li>
+ <li><b>State the brute force</b> and its complexity. Never skip. It gives a correct baseline, and also a checker to test your fast solution (your files already do this in <code>main</code>).</li>
+ <li><b>Find the bottleneck &amp; match a pattern.</b> Use the signals table (section 4). Ask: is there an order? a window? overlapping sub-problems? a graph hiding inside?</li>
+ <li><b>Design before you code.</b> Decide the data structures, loop invariants, what each pointer/variable means. Write the invariant in a comment.</li>
+ <li><b>Code cleanly.</b> Small helper methods, meaningful names, handle edge cases first (early returns).</li>
+ <li><b>Dry-run on an example</b> line by line, then on an edge case. Most bugs are off-by-one (<code>&lt;</code> vs <code>&lt;=</code>).</li>
+ <li><b>State complexity</b> (time + space) and discuss trade-offs / follow-ups ("what if the stream is infinite?", "what if it doesn't fit in memory?").</li>
+</ol>
+
+<h3>When you are stuck: the unstick checklist</h3>
+<div class="card chk">
+<ul>
+ <li><label><input type="checkbox"> Can I <b>sort</b> the input and does it help?</label></li>
+ <li><label><input type="checkbox"> Can I use a <b>hash map / set</b> to remember what I've seen?</label></li>
+ <li><label><input type="checkbox"> Can I turn it into a <b>decision question</b> ("is X feasible?") and binary search X?</label></li>
+ <li><label><input type="checkbox"> Is there an <b>overlapping sub-problem</b>? Write the brute-force recursion, then memoize it.</label></li>
+ <li><label><input type="checkbox"> Is it secretly a <b>graph</b> (states = nodes, moves = edges)?</label></li>
+ <li><label><input type="checkbox"> Can I solve a <b>smaller version</b> or the <b>reverse problem</b> (work from the end, think of complement)?</label></li>
+ <li><label><input type="checkbox"> Can I fix <b>one thing</b> (one endpoint / one index / one value) and solve for the other?</label></li>
+ <li><label><input type="checkbox"> Does a <b>heap / monotonic stack / deque</b> give me "best so far" cheaply?</label></li>
+ <li><label><input type="checkbox"> Have I considered <b>brute force with pruning</b> (backtracking)? Small n (≤ 20) often means that's intended.</label></li>
+</ul>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="constraints">
+<h2>3. Read the constraints: what complexity do you need?</h2>
+<p class="lead">A computer does roughly <b>10^8 simple operations per second</b>. LeetCode time limits ≈ 1–2 s, so aim for ≲ 10^8 operations.</p>
+<div class="tablewrap"><table>
+<tr><th>n (max size)</th><th>Target complexity</th><th>Typical techniques</th></tr>
+<tr><td>n ≤ 10–12</td><td>O(n!) , O(n · 2^n)</td><td>Permutations backtracking, brute force</td></tr>
+<tr><td>n ≤ 20–25</td><td>O(2^n), O(n · 2^n)</td><td>Subsets, bitmask DP, meet-in-the-middle (<span class="q">Q082</span>)</td></tr>
+<tr><td>n ≤ 100</td><td>O(n^3), O(n^4)</td><td>Interval DP (<span class="q">Q237</span> Burst Balloons), Floyd–Warshall</td></tr>
+<tr><td>n ≤ 1,000–5,000</td><td>O(n^2)</td><td>2-D DP (<span class="q">Q114</span> LCS, <span class="q">Q206</span> Edit Distance), all pairs</td></tr>
+<tr><td>n ≤ 10^5 – 10^6</td><td>O(n log n) or O(n)</td><td>Sort, heap, binary search, two pointers, sliding window, hash map, BFS/DFS, DSU</td></tr>
+<tr><td>n ≤ 10^9 – 10^18</td><td>O(log n) or O(√n) or O(1)</td><td>Binary search on answer, fast power (<span class="q">Q036</span>), math formula</td></tr>
+</table></div>
+
+<div class="tip"><b>Reverse-engineering trick</b>
+If constraints say <code>n ≤ 10^5</code> but the obvious solution is O(n²) → the answer is a one-pass or n log n trick. If they say <code>n ≤ 20</code> but obvious solution is a loop → the intended solution is exponential (backtracking / bitmask). If they say values up to <code>10^9</code> and you are asked "minimum X such that…" → binary search on the answer.</div>
+
+<h3>Common complexities, in order</h3>
+<pre><code>O(1) &lt; O(log n) &lt; O(√n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2ⁿ) &lt; O(n!)</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<section id="signals">
+<h2>4. Signals → Pattern (your recognition table)</h2>
+<p class="lead">Words and shapes in a problem statement almost always point to a pattern. Type in the box to filter (e.g. “subarray”, “shortest”, “k”).</p>
+<input class="search" id="sig-search" type="search" placeholder="Filter signals… e.g. subarray, sorted, shortest">
+<div class="tablewrap"><table id="sig-table">
+<tr><th>If the problem says…</th><th>Think…</th><th>Examples</th></tr>
+<tr><td>Contiguous subarray / substring, longest or shortest with a condition (all positives / counts)</td><td>Sliding window</td><td><span class="q">Q001</span> <span class="q">Q025</span> <span class="q">Q078</span> <span class="q">Q176</span></td></tr>
+<tr><td>Subarray sum equals / divisible by K, and numbers may be negative</td><td>Prefix sum + hash map (window fails with negatives)</td><td><span class="q">Q042</span> <span class="q">Q043</span> <span class="q">Q144</span> <span class="q">Q255</span></td></tr>
+<tr><td>Sorted array, find pair / triplet with a sum</td><td>Two pointers</td><td><span class="q">Q199</span> <span class="q">Q003</span> <span class="q">Q245</span></td></tr>
+<tr><td>Sorted / monotonic and "find" or O(log n) asked</td><td>Binary search</td><td><span class="q">Q046</span> <span class="q">Q075</span> <span class="q">Q081</span> <span class="q">Q069</span></td></tr>
+<tr><td>"Minimum largest" / "maximum smallest" / "minimum days / speed / capacity"</td><td>Binary search on the answer + greedy check</td><td><span class="q">Q011</span> <span class="q">Q018</span> <span class="q">Q203</span></td></tr>
+<tr><td>Next greater / smaller element, span, nearest bigger, histogram</td><td>Monotonic stack</td><td><span class="q">Q016</span> <span class="q">Q033</span> <span class="q">Q197</span> <span class="q">Q227</span></td></tr>
+<tr><td>Max / min in every window of size k</td><td>Monotonic deque</td><td><span class="q">Q020</span></td></tr>
+<tr><td>Top K, K-th largest, merge K sorted, always take current best</td><td>Heap (priority queue)</td><td><span class="q">Q002</span> <span class="q">Q047</span> <span class="q">Q062</span> <span class="q">Q169</span></td></tr>
+<tr><td>Intervals / meetings / overlaps / ranges</td><td>Sort by start (or end) + sweep / heap</td><td><span class="q">Q024</span> <span class="q">Q026</span> <span class="q">Q180</span> <span class="q">Q126</span></td></tr>
+<tr><td>Cycle in list, middle of list, k-th from end</td><td>Fast &amp; slow pointers / gap pointers</td><td><span class="q">Q230</span> <span class="q">Q209</span> <span class="q">Q059</span></td></tr>
+<tr><td>Grid with islands, regions, flood, connected</td><td>DFS / BFS flood-fill, or Union-Find</td><td><span class="q">Q015</span> <span class="q">Q164</span> <span class="q">Q066</span></td></tr>
+<tr><td>Fewest steps / shortest path with equal costs</td><td>BFS (level by level)</td><td><span class="q">Q052</span> <span class="q">Q136</span> <span class="q">Q146</span></td></tr>
+<tr><td>Shortest path with weights</td><td>Dijkstra (non-negative), Bellman-Ford (≤K edges)</td><td><span class="q">Q045</span> <span class="q">Q108</span> <span class="q">Q131</span></td></tr>
+<tr><td>Dependencies / prerequisites / ordering / "can all be finished"</td><td>Topological sort</td><td><span class="q">Q037</span> <span class="q">Q040</span> <span class="q">Q117</span></td></tr>
+<tr><td>Groups merge / are they connected / components count</td><td>Union-Find (DSU)</td><td><span class="q">Q050</span> <span class="q">Q220</span> <span class="q">Q103</span> <span class="q">Q222</span></td></tr>
+<tr><td>Connect all with minimum total cost</td><td>MST (Kruskal / Prim)</td><td><span class="q">Q168</span></td></tr>
+<tr><td>"All possible", "generate all", "list every", small n</td><td>Backtracking</td><td><span class="q">Q051</span> <span class="q">Q238</span> <span class="q">Q158</span> <span class="q">Q058</span></td></tr>
+<tr><td>"Number of ways", "min cost", "max profit", choices that overlap</td><td>Dynamic programming</td><td><span class="q">Q084</span> <span class="q">Q207</span> <span class="q">Q223</span></td></tr>
+<tr><td>Two strings, match / convert / common subsequence</td><td>2-D DP on (i, j)</td><td><span class="q">Q114</span> <span class="q">Q206</span> <span class="q">Q083</span> <span class="q">Q193</span></td></tr>
+<tr><td>"Maximum / minimum" and a locally best choice is always safe</td><td>Greedy (prove with exchange argument)</td><td><span class="q">Q023</span> <span class="q">Q217</span> <span class="q">Q038</span></td></tr>
+<tr><td>Balanced parentheses, nested structure, undo, evaluate expression</td><td>Stack</td><td><span class="q">Q053</span> <span class="q">Q129</span> <span class="q">Q120</span> <span class="q">Q088</span></td></tr>
+<tr><td>Frequency, duplicates, anagram, "have I seen this?"</td><td>Hash map / set / counting array</td><td><span class="q">Q004</span> <span class="q">Q006</span> <span class="q">Q186</span> <span class="q">Q192</span></td></tr>
+<tr><td>Only O(1) extra space, numbers in range [1, n]</td><td>Index-as-hash / cyclic sort / swap in place</td><td><span class="q">Q089</span> <span class="q">Q214</span> <span class="q">Q059</span></td></tr>
+<tr><td>XOR, powers of two, "without + or *", single number, bitmask</td><td>Bit manipulation</td><td><span class="q">Q094</span> <span class="q">Q231</span> <span class="q">Q236</span></td></tr>
+<tr><td>Design a class with O(1) operations (get/put/random)</td><td>Hash map + linked list / array / heap</td><td><span class="q">Q076</span> <span class="q">Q072</span> <span class="q">Q125</span> <span class="q">Q087</span></td></tr>
+<tr><td>Tree: path, depth, validate, ancestor, serialize</td><td>DFS recursion (return info up) or BFS levels</td><td><span class="q">Q031</span> <span class="q">Q160</span> <span class="q">Q068</span> <span class="q">Q172</span></td></tr>
+<tr><td>Rotate / spiral / in-place matrix</td><td>Index math, transpose + reverse, layer by layer</td><td><span class="q">Q159</span> <span class="q">Q095</span> <span class="q">Q202</span></td></tr>
+<tr><td>Circular array</td><td>Double the array / modulo / total − min-subarray</td><td><span class="q">Q197</span> <span class="q">Q189</span></td></tr>
+<tr><td>Queries "can A reach B", "when did X happen" and answers are monotonic in time</td><td>Binary search on time + BFS, or DSU in time order</td><td><span class="q">Q074</span> <span class="q">Q229</span> <span class="q">Q070</span></td></tr>
+</table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="patterns">
+<h2>5. The pattern catalogue</h2>
+<div class="legend"><span>💡 In plain words</span><span>🖼 Real-life picture</span><span>❓ Ask yourself</span><span>Tiny walk-through</span><span>Code template</span><span>Pitfalls &amp; your files</span></div>
+<p class="lead">Every pattern below is explained in that order: first the idea in simple words, then a real-life picture, then the question that tells you to use it, then a tiny worked example, and only then the code.</p>
+
+<!-- Hashing -->
+<details open><summary>5.1 Hash map / set (remember what you've seen) <span class="tag g">foundation</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> A hash map is a notebook where you can jump straight to any name instead of reading the whole list. You trade a little memory for a lot of speed.</div><div class="row"><span class="k">🖼 Real-life picture</span> A coat-check desk: hand over your ticket and the coat comes back instantly. Without it, the clerk would search every hanger.</div><div class="row"><span class="k">❓ Ask yourself</span> “Am I using a loop <i>inside</i> a loop just to look for something?” If yes, replace the inner loop with a map lookup.</div></div><h4>Tiny walk-through: Two Sum, nums = [2, 7, 11, 15], target = 9</h4><pre class="trace"><code>i=0  x=2   need 9-2=7   notebook is empty        -&gt; write 2 -&gt; index 0
+i=1  x=7   need 9-7=2   notebook has 2 (index 0)  -&gt; answer [0, 1]
+
+Brute force would compare every pair (n*n). The notebook does one pass (n).</code></pre><h4>The code template</h4>
+<p><b>Use when:</b> you keep asking "have I seen X?", "how many of X?", "where was X?", or need to group things.</p>
+<h4>Template: complement lookup (Two Sum)</h4>
+<pre><code>Map&lt;Integer,Integer&gt; seen = new HashMap&lt;&gt;();      // value -&gt; index
+for (int i = 0; i &lt; a.length; i++) {
+    int need = target - a[i];
+    if (seen.containsKey(need)) return new int[]{seen.get(need), i};
+    seen.put(a[i], i);                               // put AFTER checking
+}</code></pre>
+<h4>Template: grouping by a canonical key</h4>
+<pre><code>// Anagrams: key = sorted chars (or 26-count signature)
+Map&lt;String,List&lt;String&gt;&gt; g = new HashMap&lt;&gt;();
+for (String s : strs) {
+    char[] c = s.toCharArray(); Arrays.sort(c);
+    g.computeIfAbsent(new String(c), k -&gt; new ArrayList&lt;&gt;()).add(s);
+}</code></pre>
+<p><b>Mental model:</b> turn O(n) search into O(1) lookup by paying O(n) memory.</p>
+<p><b>Pitfalls:</b> inserting before checking (matches element with itself); using <code>int[]</code> as a key (use String / List); forgetting that Java <code>HashMap</code> iteration order is arbitrary.</p>
+<p><b>Your files:</b> <span class="q">Q004</span> Group Anagrams, <span class="q">Q006</span> Longest Consecutive (set + only start at sequence beginnings → O(n)), <span class="q">Q186</span> Sort by Frequency, <span class="q">Q192</span> Majority II, <span class="q">Q072</span> RandomizedSet.</p>
+</div></details>
+
+<!-- Prefix sums -->
+<details><summary>5.2 Prefix sum (+ hash map) <span class="tag">subarray sums</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> Keep a running total as you walk the array. The sum of any stretch in the middle is simply “total now minus total back then”.</div><div class="row"><span class="k">🖼 Real-life picture</span> A bank statement. Money spent between 3 Jan and 20 Jan = balance on 3 Jan minus balance on 20 Jan. You don't re-add every purchase.</div><div class="row"><span class="k">❓ Ask yourself</span> “Do I need the sum of many different ranges?” or “Does the question say <i>subarray sum equals / divisible by K</i>?”</div></div><h4>Tiny walk-through: count subarrays with sum 3 in [1, 2, 3]</h4><pre class="trace"><code>running total : 0 -&gt; 1 -&gt; 3 -&gt; 6        (we start with 0 in the notebook!)
+at total 1 : need 1-3 = -2  not seen
+at total 3 : need 3-3 =  0  seen once  -&gt; found [1,2]
+at total 6 : need 6-3 =  3  seen once  -&gt; found [3]
+answer = 2</code></pre><h4>The code template</h4>
+<p><b>Idea:</b> <code>P[i] = a[0]+…+a[i-1]</code>. Then <code>sum(l..r) = P[r+1] − P[l]</code>. A subarray with sum K ending at <code>r</code> exists iff <code>P[r+1] − K</code> was a previous prefix.</p>
+<pre><code>// count subarrays with sum == k  (works with negatives!)
+Map&lt;Integer,Integer&gt; cnt = new HashMap&lt;&gt;();
+cnt.put(0, 1);                       // empty prefix -- never forget this
+int sum = 0, ans = 0;
+for (int x : a) {
+    sum += x;
+    ans += cnt.getOrDefault(sum - k, 0);
+    cnt.merge(sum, 1, Integer::sum);
+}</code></pre>
+<h4>Variants (same skeleton, different "key")</h4>
+<ul>
+ <li><b>Divisible by K:</b> store <code>sum mod K</code> (fix negatives: <code>((s % k) + k) % k</code>) → <span class="q">Q144</span>, <span class="q">Q043</span>, <span class="q">Q255</span> Make Sum Divisible by P.</li>
+ <li><b>Equal 0s and 1s:</b> map 0 → −1, then "sum = 0" → <span class="q">Q021</span>. Store <i>first index</i> for longest length.</li>
+ <li><b>Binary subarrays with sum:</b> <span class="q">Q061</span>.</li>
+ <li><b>2-D prefix sums</b> for rectangle sums; <b>difference arrays</b> for range updates (<span class="q">Q121</span> Describe the Painting).</li>
+</ul>
+<div class="warn"><b>Window vs prefix</b>Sliding window needs a <i>monotone</i> property (adding an element only makes the sum bigger). With negatives that breaks → use prefix sums + hash map.</div>
+</div></details>
+
+<!-- Two pointers -->
+<details><summary>5.3 Two pointers <span class="tag">sorted / in-place</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> Put one finger at each end of a <b>sorted</b> list. Look at the pair, and because the list is sorted you know exactly which finger to move.</div><div class="row"><span class="k">🖼 Real-life picture</span> Finding two gift cards that add up to your budget: if the pair costs too much, swap the most expensive card for a cheaper one; if too little, swap the cheapest for a pricier one.</div><div class="row"><span class="k">❓ Ask yourself</span> “Is the data sorted (or can I sort it cheaply)? Am I looking for a pair / triple, or compacting an array in place?”</div></div><h4>Tiny walk-through: sorted [1, 3, 4, 6, 9], find two numbers adding to 7</h4><pre class="trace"><code>L=1 R=9  sum=10  too big   -&gt; only a smaller right helps, move R left
+L=1 R=6  sum=7   found!
+
+Why it is safe: with R=9, even the smallest left partner (1) is already too big,
+so 9 can never be part of the answer. We discard it for good.</code></pre><h4>The code template</h4>
+<p><b>Flavours:</b></p>
+<ul>
+ <li><b>Opposite ends</b> (sorted data, pair sums, container): move the pointer that cannot improve the answer.</li>
+ <li><b>Same direction (read / write)</b>: compacting arrays in place (remove duplicates, move zeros, string compression <span class="q">Q162</span>).</li>
+ <li><b>Fast / slow</b>: lists and cycles (below).</li>
+ <li><b>Two arrays / merge</b>: merge sorted, intersect, compare strings with skips (<span class="q">Q032</span> Move Pieces).</li>
+</ul>
+<pre><code>// Container With Most Water: always move the SHORTER wall
+int l = 0, r = n - 1, best = 0;
+while (l &lt; r) {
+    best = Math.max(best, Math.min(h[l], h[r]) * (r - l));
+    if (h[l] &lt; h[r]) l++; else r--;
+}</code></pre>
+<p><b>Why it's correct (proof habit):</b> moving the taller wall can only shrink width and can't raise the min → safe to discard the shorter wall's current partner set. Always ask "why is discarding safe?"</p>
+<p><b>k-Sum:</b> sort, fix first k−2 elements, two-pointer the rest, skip duplicates → <span class="q">Q003</span> 3Sum, <span class="q">Q239</span> 3Sum Closest, <span class="q">Q245</span> 4Sum. <b>Also:</b> <span class="q">Q199</span>, <span class="q">Q022</span>, <span class="q">Q251</span>, <span class="q">Q010</span> Trapping Rain Water (two-pointer version uses O(1) space).</p>
+</div></details>
+
+<!-- Sliding window -->
+<details><summary>5.4 Sliding window <span class="tag">longest / shortest</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> Keep a stretchy window over a contiguous part of the array. The right edge moves forward to take in new items; the left edge moves forward whenever the window breaks the rule.</div><div class="row"><span class="k">🖼 Real-life picture</span> A caterpillar crawling along a branch: the head reaches ahead, the tail catches up when needed. Nothing ever moves backwards.</div><div class="row"><span class="k">❓ Ask yourself</span> “Is the thing I want contiguous (subarray or substring), and does adding more items make the rule harder to satisfy?”</div></div><h4>Tiny walk-through: longest substring with no repeated letter in “abcab”</h4><pre class="trace"><code>window="a"    ok   len 1
+window="ab"   ok   len 2
+window="abc"  ok   len 3   &lt;- best so far
+add 'a'  -&gt; duplicate! move left edge past the old 'a' -&gt; "bca"  len 3
+add 'b'  -&gt; duplicate! move left edge past the old 'b' -&gt; "cab"  len 3
+answer = 3.  Each letter entered once and left once: O(n).</code></pre><h4>The code template</h4>
+<p><b>Use when:</b> contiguous range + a condition that stays valid when you shrink (or breaks monotonically when you grow). Every element enters once and leaves once → O(n).</p>
+<h4>A. Longest valid window ("at most K …")</h4>
+<pre><code>int l = 0, best = 0;
+for (int r = 0; r &lt; n; r++) {
+    add(a[r]);
+    while (!valid()) { remove(a[l]); l++; }   // shrink until valid again
+    best = Math.max(best, r - l + 1);
+}</code></pre>
+<h4>B. Shortest valid window ("at least …")</h4>
+<pre><code>int l = 0, best = INF;
+for (int r = 0; r &lt; n; r++) {
+    add(a[r]);
+    while (valid()) {                          // shrink while still valid
+        best = Math.min(best, r - l + 1);
+        remove(a[l]); l++;
+    }
+}</code></pre>
+<h4>C. Counting windows: "exactly K" = "at most K" − "at most K−1"</h4>
+<p>Used in <span class="q">Q061</span> Binary Subarrays With Sum, and subarrays with exactly K distinct. "Number of subarrays ending at r" = <code>r − l + 1</code> (<span class="q">Q054</span> Product &lt; K).</p>
+<h4>D. Fixed-size window</h4>
+<p>Slide by adding the new element and removing <code>a[r−k]</code> → <span class="q">Q225</span> Find All Anagrams, <span class="q">Q020</span> Window Max (with deque).</p>
+<h4>E. Window with a "budget"</h4>
+<p><span class="q">Q025</span> Char Replacement: valid iff <code>window − maxFreq ≤ k</code>. <span class="q">Q078</span> Max Consecutive Ones III: zeros ≤ k. <span class="q">Q190</span> Frequency of Most Frequent: <code>a[r]*len − sum ≤ k</code>. <span class="q">Q092</span>: min ops to reduce x to zero = longest window with sum = total − x.</p>
+<p><b>Other files:</b> <span class="q">Q001</span>, <span class="q">Q057</span> Fruit Into Baskets, <span class="q">Q247</span> Min Window Substring, <span class="q">Q176</span>.</p>
+</div></details>
+
+<!-- Binary search -->
+<details><summary>5.5 Binary search (3 forms) <span class="tag">O(log n)</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> If the data (or the possible answers) are in order, you never need to check them all. Look at the middle, decide which half cannot contain the answer, throw it away, repeat.</div><div class="row"><span class="k">🖼 Real-life picture</span> The “guess my number from 1 to 1000” game: always guess 500 and be told higher/lower. 10 guesses are enough. The <b>answer-search</b> version is the same game, except the question is “is this speed fast enough?”.</div><div class="row"><span class="k">❓ Ask yourself</span> “Is it sorted? Or: am I asked for the <i>smallest / largest value that still works</i> and I can test a single value quickly?”</div></div><h4>Tiny walk-through: Koko: piles [3,6,7,11], must finish in h = 8 hours. Smallest speed?</h4><pre class="trace"><code>possible speeds 1..11. For speed k, hours = sum of ceil(pile / k).
+k=6  -&gt; 1+1+2+2 = 6 hours  (&lt;= 8, works)  try smaller: range 1..6
+k=3  -&gt; 1+2+3+4 = 10 hours (&gt; 8, too slow) try bigger : range 4..6
+k=5  -&gt; 1+2+2+3 = 8 hours  works             range 4..5
+k=4  -&gt; 1+2+2+3 = 8 hours  works             range 4..4
+answer = 4.  Four checks instead of eleven.</code></pre><h4>The code template</h4>
+<h4>Form 1 – classic: find a value / boundary in sorted data</h4>
+<pre><code>// first index with a[i] &gt;= target  (lower bound) -- the ONE template to memorise
+int lo = 0, hi = n;                 // hi = n means "not found"
+while (lo &lt; hi) {
+    int mid = lo + (hi - lo) / 2;   // avoids overflow
+    if (a[mid] &gt;= target) hi = mid; else lo = mid + 1;
+}
+return lo;</code></pre>
+<p>First/last position <span class="q">Q046</span> = lower_bound(x) and lower_bound(x+1)−1. Search 2D matrix <span class="q">Q115</span> = treat as flattened sorted array.</p>
+<h4>Form 2 – rotated / partially sorted: decide which half is sorted</h4>
+<p><span class="q">Q075</span> Search in Rotated, <span class="q">Q081</span> Find Min in Rotated, <span class="q">Q069</span> Find Peak (compare <code>a[mid]</code> with <code>a[mid+1]</code> and walk uphill), <span class="q">Q012</span> Median of Two Sorted Arrays (binary search on the <i>partition</i>).</p>
+<h4>Form 3 – binary search on the answer ★ (very common, easy to miss)</h4>
+<p><b>Recipe:</b> (1) The answer lies in a numeric range. (2) Write <code>feasible(x)</code> that answers "can I achieve x?" in O(n). (3) feasible must be monotone (false…false true…true). (4) Binary search the smallest true.</p>
+<pre><code>int lo = maxElement, hi = sumOfAll;          // answer range
+while (lo &lt; hi) {
+    int mid = lo + (hi - lo) / 2;
+    if (feasible(mid)) hi = mid; else lo = mid + 1;
+}
+// Koko: feasible(speed) = sum(ceil(pile/speed)) &lt;= h
+// Ship packages: feasible(cap) = greedy days needed &lt;= D
+// Split array: feasible(maxSum) = greedy groups &lt;= m</code></pre>
+<p><b>Your files:</b> <span class="q">Q011</span> Koko, <span class="q">Q203</span> Ship Packages, <span class="q">Q018</span> Split Array Largest Sum, <span class="q">Q017</span> Min Sum Squared Difference, <span class="q">Q074</span> Last Day to Cross (binary search over time), <span class="q">Q034</span> Longest Duplicate Substring (binary search length + rolling hash).</p>
+<div class="warn"><b>Classic bugs</b>Infinite loop when using <code>lo = mid</code> with floor mid (use <code>mid = lo + (hi-lo+1)/2</code> in that case); wrong bounds for <code>hi</code>; <code>int</code> overflow when summing – use <code>long</code>.</div>
+</div></details>
+
+<!-- Stack -->
+<details><summary>5.6 Stack &amp; monotonic stack / deque <span class="tag">next greater</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> A stack only lets you touch the item on top (last in, first out). A <b>monotonic</b> stack is one where you throw away items that can never be an answer, so it stays sorted.</div><div class="row"><span class="k">🖼 Real-life picture</span> A queue of people at a concert, taller ones arriving later hide shorter ones behind them from the stage. Once a taller person is in front, the shorter ones behind can be forgotten.</div><div class="row"><span class="k">❓ Ask yourself</span> “Do I need, for every element, the <i>next bigger / smaller</i> one? Or is there nesting like brackets, or an undo?”</div></div><h4>Tiny walk-through: days until a warmer temperature, temps = [73, 74, 75, 71, 72]</h4><pre class="trace"><code>stack keeps indexes of days still waiting for a warmer day
+day0 73 : stack empty                       push 0          stack [0]
+day1 74 : 74 &gt; 73 -&gt; day0 waits 1 day         push 1          stack [1]
+day2 75 : 75 &gt; 74 -&gt; day1 waits 1 day         push 2          stack [2]
+day3 71 : 71 &lt; 75                              push 3          stack [2,3]
+day4 72 : 72 &gt; 71 -&gt; day3 waits 1 day         push 4          stack [2,4]
+left on the stack (day2, day4) never find a warmer day -&gt; 0</code></pre><h4>The code template</h4>
+<h4>Plain stack: nesting, undo, evaluation</h4>
+<p>Parentheses <span class="q">Q088</span> <span class="q">Q234</span> <span class="q">Q130</span> <span class="q">Q138</span> <span class="q">Q218</span>, RPN <span class="q">Q053</span>, Decode String <span class="q">Q129</span>, Basic Calculator <span class="q">Q120</span> <span class="q">Q105</span> (stack of "saved context" when you meet <code>(</code>), Reverse substrings in parentheses <span class="q">Q073</span>, Min Stack <span class="q">Q087</span> (stack of pairs).</p>
+<h4>Monotonic stack: "for each element, find nearest greater / smaller"</h4>
+<pre><code>// next greater element to the right; stack holds INDICES with decreasing values
+int[] ans = new int[n]; Arrays.fill(ans, -1);
+Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;();
+for (int i = 0; i &lt; n; i++) {
+    while (!st.isEmpty() &amp;&amp; a[st.peek()] &lt; a[i]) ans[st.pop()] = a[i];
+    st.push(i);
+}</code></pre>
+<p>Each index is pushed and popped once → O(n). <b>Reading it:</b> an element is popped exactly when its "answer" arrives.</p>
+<p><b>Flavours:</b> <span class="q">Q016</span> Daily Temperatures, <span class="q">Q197</span> Next Greater II (circular → loop <code>2n</code>), <span class="q">Q227</span> Online Stock Span, <span class="q">Q039</span> Visible People, <span class="q">Q033</span> Largest Rectangle in Histogram (pop when height drops; width from new stack top), <span class="q">Q256</span> Max Score of Good Subarray, <span class="q">Q064</span> Remove K Digits (greedy + stack: pop while previous digit is bigger).</p>
+<h4>Monotonic deque: sliding window max / min</h4>
+<p><span class="q">Q020</span>: keep indices with decreasing values; drop from front when out of window; drop from back while smaller than new element. Also helps DP optimisation.</p>
+</div></details>
+
+<!-- Heap -->
+<details><summary>5.7 Heap / priority queue <span class="tag">top-k, scheduling</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> A heap hands you the smallest (or largest) item in O(log n), even while new items keep arriving. You don't sort everything, you only keep the “best” easily reachable.</div><div class="row"><span class="k">🖼 Real-life picture</span> A hospital waiting room: the most urgent patient is always called next, and a new patient is slotted in the right place quickly.</div><div class="row"><span class="k">❓ Ask yourself</span> “Do I keep needing the current best / worst while the data changes? Is the question ‘top K’, ‘K-th’, ‘merge K lists’ or ‘next event’?”</div></div><h4>Tiny walk-through: 3 largest in [5, 1, 9, 3, 7] with a min-heap of size 3</h4><pre class="trace"><code>add 5, 1, 9 -&gt; heap holds {1, 5, 9}        smallest on top = 1
+see 3: 3 &gt; 1 -&gt; kick out 1, add 3 -&gt; {3, 5, 9}
+see 7: 7 &gt; 3 -&gt; kick out 3, add 7 -&gt; {5, 7, 9}
+the top (5) is the 3rd largest overall. The heap never grew beyond 3 items.</code></pre><h4>The code template</h4>
+<p><b>Use when</b> you repeatedly need "the current smallest / largest" while data keeps changing.</p>
+<ul>
+ <li><b>Top-K largest</b>: keep a <i>min-heap of size K</i> (smallest of the K is on top; evict if bigger arrives) → O(n log k). <span class="q">Q047</span>, <span class="q">Q002</span>, <span class="q">Q169</span> (custom comparator with tie-breaks).</li>
+ <li><b>Merge K sorted</b>: heap holds one head per list → <span class="q">Q062</span>.</li>
+ <li><b>Event simulation</b>: two heaps (free/busy) → <span class="q">Q044</span> Meeting Rooms III, <span class="q">Q137</span> Process Tasks Using Servers, <span class="q">Q208</span> Orders Backlog, <span class="q">Q126</span> Max Events.</li>
+ <li><b>Dijkstra</b> = heap of (distance, node) → <span class="q">Q045</span> <span class="q">Q131</span> <span class="q">Q080</span> <span class="q">Q070</span>.</li>
+ <li><b>Two heaps</b> (max-heap for lower half, min-heap for upper half) → running median.</li>
+ <li><b>Lazy deletion</b>: don't remove from the middle; just skip stale entries when they surface.</li>
+</ul>
+<pre><code>PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;((x, y) -&gt; Integer.compare(x[0], y[0]));
+// Careful: (x[0]-y[0]) can overflow. Use Integer.compare / Long.compare.</code></pre>
+<p><b>Alternative:</b> Quickselect gives O(n) average for K-th (<span class="q">Q047</span>) – see hidden tricks.</p>
+</div></details>
+
+<!-- Intervals -->
+<details><summary>5.8 Intervals <span class="tag">sort + sweep</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> Interval problems are about ranges on a line (time slots, segments). Sort them by start time, then walk through once: each range either overlaps the previous one or begins a new group.</div><div class="row"><span class="k">🖼 Real-life picture</span> Your calendar: sort the meetings by start time, then glance at them in order. If the next meeting starts before the current one ends, you have a clash.</div><div class="row"><span class="k">❓ Ask yourself</span> “Are there start–end pairs, meetings, bookings or ranges? Is the input unsorted?” Sort first, then think.</div></div><h4>Tiny walk-through: merge [1,3], [2,6], [8,10], [9,12]</h4><pre class="trace"><code>sorted already by start
+current = [1,3]
+[2,6] : starts at 2 &lt;= end 3 -&gt; overlap, extend end to 6   -&gt; [1,6]
+[8,10]: starts at 8 &gt; end 6  -&gt; gap, start a new block     -&gt; [8,10]
+[9,12]: starts at 9 &lt;= end 10 -&gt; overlap, extend            -&gt; [8,12]
+result [1,6], [8,12]</code></pre><h4>The code template</h4>
+<p><b>First move is almost always: sort by start.</b> Then walk and compare with the last merged interval.</p>
+<pre><code>Arrays.sort(iv, (a, b) -&gt; Integer.compare(a[0], b[0]));
+List&lt;int[]&gt; out = new ArrayList&lt;&gt;();
+for (int[] cur : iv) {
+    if (out.isEmpty() || out.get(out.size()-1)[1] &lt; cur[0]) out.add(cur);
+    else out.get(out.size()-1)[1] = Math.max(out.get(out.size()-1)[1], cur[1]);
+}</code></pre>
+<ul>
+ <li><b>Merge / insert</b>: <span class="q">Q024</span>, <span class="q">Q180</span>.</li>
+ <li><b>Max overlap / rooms needed</b>: sweep line over +1/−1 events or min-heap of end times → <span class="q">Q026</span>, <span class="q">Q044</span>, <span class="q">Q121</span> (difference array / TreeMap).</li>
+ <li><b>Max non-overlapping</b> (greedy): sort by <i>end</i>, take earliest-ending → <span class="q">Q240</span>, <span class="q">Q226</span>; weighted version = DP + binary search → <span class="q">Q079</span>.</li>
+ <li><b>Gaps / free time</b>: <span class="q">Q063</span>.</li>
+ <li><b>Dynamic set of ranges</b>: <span class="q">Q118</span> Range Module (TreeMap).</li>
+</ul>
+<div class="tip"><b>Overlap test</b>Two intervals overlap iff <code>a.start &lt; b.end &amp;&amp; b.start &lt; a.end</code> (decide if touching counts: &lt; vs ≤).</div>
+</div></details>
+
+<!-- Linked list -->
+<details><summary>5.9 Linked list <span class="tag">pointer surgery</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> In a linked list you can only move by following <code>next</code>. All the problems are about re-wiring those arrows carefully, using a few helper pointers.</div><div class="row"><span class="k">🖼 Real-life picture</span> A train: each carriage knows only the one behind it. To reverse the train you unhook one carriage at a time and hook it to the other side. For cycles, think of a slow runner and a fast runner on a track: the fast one only catches the slow one if the track is a loop.</div><div class="row"><span class="k">❓ Ask yourself</span> “Do I need the middle, the n-th from the end, a reversal, or a cycle check?” Draw boxes and arrows before coding.</div></div><h4>Tiny walk-through: reverse 1 -&gt; 2 -&gt; 3</h4><pre class="trace"><code>prev=null  cur=1
+step 1: save next(2). Point 1 back to prev   : null &lt;- 1     2 -&gt; 3     prev=1 cur=2
+step 2: save next(3). Point 2 back to prev   : null &lt;- 1 &lt;- 2     3   prev=2 cur=3
+step 3: save next(null). Point 3 back        : null &lt;- 1 &lt;- 2 &lt;- 3   prev=3 cur=null
+return prev (3) -&gt; 2 -&gt; 1</code></pre><h4>The code template</h4>
+<p>Three tools solve ~90%: <b>dummy head</b>, <b>fast/slow pointers</b>, <b>reverse in place</b>.</p>
+<pre><code>// reverse
+ListNode prev = null, cur = head;
+while (cur != null) { ListNode nx = cur.next; cur.next = prev; prev = cur; cur = nx; }
+return prev;
+
+// cycle detection (Floyd); then restart one pointer from head to find the entry
+ListNode s = head, f = head;
+while (f != null &amp;&amp; f.next != null) {
+    s = s.next; f = f.next.next;
+    if (s == f) { /* cycle */ }
+}</code></pre>
+<ul>
+ <li><b>Dummy node</b> removes "is this the head?" special-cases: <span class="q">Q209</span> Remove Nth, <span class="q">Q007</span> Add Two Numbers, <span class="q">Q062</span>.</li>
+ <li><b>Gap pointers</b>: move one pointer n steps ahead, then both → nth from end (<span class="q">Q209</span>), rotate (<span class="q">Q232</span>).</li>
+ <li><b>Reverse a part</b>: <span class="q">Q086</span>, <span class="q">Q056</span> (k-group), <span class="q">Q167</span> Reorder (find middle → reverse second half → interleave).</li>
+ <li><b>Floyd</b>: <span class="q">Q230</span> and the array version <span class="q">Q059</span> Find Duplicate (treat <code>a[i]</code> as "next pointer").</li>
+ <li><b>Split into two lists</b>: <span class="q">Q242</span> Odd Even.</li>
+ <li><b>Trick</b>: <span class="q">Q241</span> Delete Node without head – copy next value, skip next.</li>
+</ul>
+<p><b>Pitfall:</b> save <code>next</code> <i>before</i> rewiring. Draw boxes and arrows – always.</p>
+</div></details>
+
+<!-- Trees -->
+<details><summary>5.10 Trees (DFS / BFS / return-info-upwards) <span class="tag">recursion</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> A tree is a node plus two smaller trees. So solve the problem for one node by <b>trusting</b> the function to solve it for the children, then combine their answers.</div><div class="row"><span class="k">🖼 Real-life picture</span> A manager collects reports from two team leads, adds her own bit, and passes one summary up to her boss. Nobody needs to see the whole company.</div><div class="row"><span class="k">❓ Ask yourself</span> “What do I need to know from the left child and the right child? What single thing do I report to my parent?”</div></div><h4>Tiny walk-through: height of a tree: height(node) = 1 + max(height(left), height(right))</h4><pre class="trace"><code>        5
+       / \
+      3   8              height(3) = 1 + max(0,0) = 1
+     /                   height(8) = 1
+    1                    height(1) = 1 -&gt; so height(3) = 1 + max(1,0) = 2
+                         height(5) = 1 + max(2,1) = 3
+Base case: an empty node (null) has height 0. Every tree recursion needs that.</code></pre><h4>The code template</h4>
+<p>Tree problems are recursion problems. Ask two questions at each node: <b>(1) What do I need from my children? (2) What do I tell my parent?</b></p>
+<h4>Pattern A – pass information down (parameters)</h4>
+<p>Valid BST needs a (min, max) range → <span class="q">Q031</span>. Good Nodes keeps max-so-far → <span class="q">Q102</span>. Path Sum II keeps current path (backtracking) → <span class="q">Q166</span>.</p>
+<h4>Pattern B – return information up (post-order)</h4>
+<pre><code>// Max Path Sum: a node returns the best "one-sided" path to its parent,
+// but updates a GLOBAL answer with the best "bent" path through itself.
+int dfs(TreeNode n) {
+    if (n == null) return 0;
+    int L = Math.max(0, dfs(n.left)), R = Math.max(0, dfs(n.right));
+    best = Math.max(best, n.val + L + R);   // path through n (uses both sides)
+    return n.val + Math.max(L, R);          // path to parent (one side only)
+}</code></pre>
+<p>Same "return one thing, record another" shape: diameter, <span class="q">Q160</span>, LCA (<span class="q">Q161</span>), subtree sizes (<span class="q">Q173</span>).</p>
+<h4>Pattern C – BFS by levels</h4>
+<pre><code>Queue&lt;TreeNode&gt; q = new ArrayDeque&lt;&gt;(); q.add(root);
+while (!q.isEmpty()) {
+    for (int sz = q.size(); sz &gt; 0; sz--) { TreeNode n = q.poll(); /* visit */ }
+    // end of one level
+}</code></pre>
+<p><span class="q">Q068</span> Level Order, <span class="q">Q065</span> Right Side View (last of each level), <span class="q">Q210</span> Print Binary Tree.</p>
+<h4>Pattern D – BST properties</h4>
+<p>In-order of a BST is sorted. Search / insert / LCA walk one path: <span class="q">Q041</span> LCA, <span class="q">Q153</span> Insert.</p>
+<h4>Pattern E – prefix sums on a root-to-node path</h4>
+<p><span class="q">Q172</span> Path Sum III: hash map of prefix sums along the current path (add on entry, <b>remove on exit</b>).</p>
+<h4>Pattern F – tree rewiring</h4>
+<p><span class="q">Q233</span> Flatten to Linked List (reverse pre-order, or Morris-like). <span class="q">Q142</span> Kth ancestor → binary lifting.</p>
+</div></details>
+
+<!-- Graphs -->
+<details><summary>5.11 Graphs (BFS, DFS, topo, DSU, shortest path, MST) <span class="tag">big family</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> Whenever things are connected to other things (cells, cities, words, courses), you have a graph. Pick the traversal by what you are asked: <b>nearest</b> (BFS), <b>explore everything</b> (DFS), <b>cheapest</b> (Dijkstra), <b>order</b> (topological), <b>who is in the same group</b> (Union-Find).</div><div class="row"><span class="k">🖼 Real-life picture</span> BFS = ripples spreading from a stone in a pond (nearest places first). DFS = walking a maze to a dead end, then backing up. Dijkstra = BFS where roads have tolls, always taking the cheapest known road first. Topological sort = getting dressed: socks before shoes. Union-Find = friend groups, each with a leader; two people are friends-of-friends if they share a leader.</div><div class="row"><span class="k">❓ Ask yourself</span> “What are the nodes? What are the edges? What does the question ask: shortest, any path, count groups, valid order?”</div></div><h4>Tiny walk-through: BFS from 0 on edges 0-1, 0-2, 1-3, 2-3</h4><pre class="trace"><code>queue: [0]               distance 0
+pop 0 -&gt; neighbours 1, 2 get distance 1       queue: [1, 2]
+pop 1 -&gt; neighbour 3 gets distance 2          queue: [2, 3]
+pop 2 -&gt; neighbour 3 already seen, skip
+Because the queue serves the oldest first, the first time we reach a node is the shortest path (when all edges cost the same).</code></pre><h4>The code template</h4>
+<h4>Step 0 – spot the graph</h4>
+<p>Nodes = cells / words / states / accounts / courses. Edges = adjacent cell / differs by one letter / one move / shared email / prerequisite. If "state" has more than position (keys held, remaining stops), put it in the node: <code>(cell, state)</code>.</p>
+<h4>Build &amp; traverse</h4>
+<pre><code>List&lt;Integer&gt;[] g = new List[n];
+for (int i = 0; i &lt; n; i++) g[i] = new ArrayList&lt;&gt;();
+for (int[] e : edges) { g[e[0]].add(e[1]); g[e[1]].add(e[0]); }   // undirected
+
+// grid neighbours
+int[] dr = {1,-1,0,0}, dc = {0,0,1,-1};</code></pre>
+
+<h4>Which algorithm?</h4>
+<div class="tablewrap"><table>
+<tr><th>Question</th><th>Use</th><th>Files</th></tr>
+<tr><td>Count / label connected regions; flood fill</td><td>DFS or BFS from each unvisited cell</td><td><span class="q">Q015</span> <span class="q">Q164</span> <span class="q">Q104</span> <span class="q">Q253</span> <span class="q">Q099</span></td></tr>
+<tr><td>Reach from borders inward (reverse thinking)</td><td>Multi-source BFS/DFS from the borders</td><td><span class="q">Q066</span> Pacific Atlantic, <span class="q">Q164</span></td></tr>
+<tr><td>Fewest moves, unweighted</td><td>BFS (queue), multi-source if many starts</td><td><span class="q">Q052</span> <span class="q">Q136</span> <span class="q">Q146</span> <span class="q">Q028</span></td></tr>
+<tr><td>Cheapest path, weights ≥ 0</td><td>Dijkstra (min-heap)</td><td><span class="q">Q045</span> <span class="q">Q131</span> <span class="q">Q080</span> <span class="q">Q070</span></td></tr>
+<tr><td>Shortest path with at most K edges</td><td>Bellman-Ford rounds, or BFS/Dijkstra on (node, stops)</td><td><span class="q">Q108</span></td></tr>
+<tr><td>Order tasks with dependencies; detect cycle</td><td>Topological sort (Kahn's BFS or DFS 3-colour)</td><td><span class="q">Q037</span> <span class="q">Q040</span> <span class="q">Q117</span> <span class="q">Q152</span></td></tr>
+<tr><td>Groups merge over time; same component?</td><td>Union-Find</td><td><span class="q">Q050</span> <span class="q">Q220</span> <span class="q">Q103</span> <span class="q">Q222</span> <span class="q">Q229</span> <span class="q">Q163</span></td></tr>
+<tr><td>Cheapest way to connect everything</td><td>Kruskal (sort edges + DSU) / Prim</td><td><span class="q">Q168</span></td></tr>
+<tr><td>Can I 2-colour it?</td><td>BFS/DFS colouring</td><td><span class="q">Q250</span> Is Graph Bipartite</td></tr>
+<tr><td>Use every edge exactly once</td><td>Euler path (Hierholzer)</td><td><span class="q">Q107</span> Reconstruct Itinerary</td></tr>
+<tr><td>Critical edges / bridges</td><td>Tarjan low-link DFS</td><td><span class="q">Q200</span></td></tr>
+<tr><td>Longest path in DAG / matrix</td><td>DFS + memo (DP on graph) or topo order</td><td><span class="q">Q077</span></td></tr>
+</table></div>
+
+<h4>Union-Find template (path compression + union by size)</h4>
+<pre><code>int[] p, sz;
+int find(int x) { return p[x] == x ? x : (p[x] = find(p[x])); }
+boolean union(int a, int b) {
+    a = find(a); b = find(b);
+    if (a == b) return false;              // already connected (cycle!)
+    if (sz[a] &lt; sz[b]) { int t = a; a = b; b = t; }
+    p[b] = a; sz[a] += sz[b]; return true;
+}</code></pre>
+
+<h4>Topological sort (Kahn)</h4>
+<pre><code>int[] indeg = new int[n];  // edge u-&gt;v : indeg[v]++
+Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+for (int i = 0; i &lt; n; i++) if (indeg[i] == 0) q.add(i);
+List&lt;Integer&gt; order = new ArrayList&lt;&gt;();
+while (!q.isEmpty()) {
+    int u = q.poll(); order.add(u);
+    for (int v : g[u]) if (--indeg[v] == 0) q.add(v);
+}
+// order.size() &lt; n  ==&gt;  cycle exists</code></pre>
+
+<h4>Dijkstra</h4>
+<pre><code>long[] dist = new long[n]; Arrays.fill(dist, Long.MAX_VALUE); dist[src] = 0;
+PriorityQueue&lt;long[]&gt; pq = new PriorityQueue&lt;&gt;((a, b) -&gt; Long.compare(a[0], b[0]));
+pq.add(new long[]{0, src});
+while (!pq.isEmpty()) {
+    long[] t = pq.poll(); int u = (int) t[1];
+    if (t[0] &gt; dist[u]) continue;                // stale entry
+    for (int[] e : adj[u]) {                      // e = {v, w}
+        long nd = dist[u] + e[1];
+        if (nd &lt; dist[e[0]]) { dist[e[0]] = nd; pq.add(new long[]{nd, e[0]}); }
+    }
+}</code></pre>
+<div class="tip"><b>Dijkstra "variants" to recognise</b>
+The edge cost can be a <i>max</i> instead of a sum (<span class="q">Q080</span> min effort, <span class="q">Q070</span> rising water), or a <i>product</i> (<span class="q">Q131</span> max probability). Only the "relax" line changes.</div>
+<div class="warn"><b>Visited timing</b>BFS: mark visited when you <i>enqueue</i> (otherwise duplicates blow up). DFS on grid: mark on entry. Directed-cycle detection needs 3 states (unvisited / in-stack / done).</div>
+</div></details>
+
+<!-- Backtracking -->
+<details><summary>5.12 Backtracking <span class="tag">choose · explore · un-choose</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> Try a choice, go deeper, and if it is a dead end <b>undo</b> the choice and try the next one. It systematically explores every possibility while cutting off hopeless branches early.</div><div class="row"><span class="k">🖼 Real-life picture</span> Walking a maze with chalk: mark the path, and when stuck rub out the last marks and take the other turn.</div><div class="row"><span class="k">❓ Ask yourself</span> “Does it say ‘all’, ‘every’, ‘list’, ‘generate’? Is n small (like ≤ 20)?” Then it is almost certainly backtracking.</div></div><h4>Tiny walk-through: all subsets of [1, 2]</h4><pre class="trace"><code>path []        -&gt; record []
+  choose 1     -&gt; path [1]      record [1]
+    choose 2   -&gt; path [1,2]    record [1,2]
+    undo 2     -&gt; path [1]
+  undo 1       -&gt; path []
+  choose 2     -&gt; path [2]      record [2]
+result: [], [1], [1,2], [2]   (choose -&gt; explore -&gt; undo)</code></pre><h4>The code template</h4>
+<pre><code>void dfs(int start, List&lt;Integer&gt; path) {
+    if (/* complete */) { out.add(new ArrayList&lt;&gt;(path)); return; }   // COPY the path
+    for (int i = start; i &lt; n; i++) {
+        if (/* invalid or duplicate */) continue;      // prune early
+        path.add(a[i]);                                 // choose
+        dfs(i + 1, path);                               // explore
+        path.remove(path.size() - 1);                   // un-choose
+    }
+}</code></pre>
+<h4>The decision tree decides the variant</h4>
+<div class="tablewrap"><table>
+<tr><th>Problem family</th><th>Recursion shape</th><th>Files</th></tr>
+<tr><td>Subsets / combinations</td><td>Move forward only: <code>dfs(i+1)</code></td><td><span class="q">Q051</span> <span class="q">Q178</span> (dups) <span class="q">Q213</span></td></tr>
+<tr><td>Combination sum (reuse allowed)</td><td><code>dfs(i)</code> – stay on same index</td><td><span class="q">Q158</span></td></tr>
+<tr><td>Permutations</td><td>Loop all indices, track <code>used[]</code></td><td><span class="q">Q238</span> <span class="q">Q246</span> (dups)</td></tr>
+<tr><td>Strings / parentheses</td><td>Add char if still valid (open &lt; n, close &lt; open)</td><td><span class="q">Q088</span> <span class="q">Q009</span> <span class="q">Q097</span></td></tr>
+<tr><td>Grid path</td><td>4 directions, mark visited, unmark on return</td><td><span class="q">Q096</span> Word Search</td></tr>
+<tr><td>Constraint puzzles</td><td>Place one item per row, keep sets of used cols/diagonals</td><td><span class="q">Q058</span> N-Queens, <span class="q">Q221</span> Sudoku, <span class="q">Q187</span></td></tr>
+<tr><td>Partition into groups</td><td>Assign each item to a bucket, prune by sum</td><td><span class="q">Q139</span></td></tr>
+</table></div>
+<div class="tip"><b>Duplicates rule</b>Sort first; at the same recursion depth skip <code>a[i] == a[i-1]</code> when <code>i &gt; start</code> (for subsets/combos) or when the previous equal element isn't used (for permutations).</div>
+<p><b>Pruning is the whole game:</b> sort + break when the remainder can't fit, keep running sums, use bitmask / boolean arrays for O(1) validity checks. <b>Memoise</b> if the state repeats – backtracking + memo = top-down DP.</p>
+</div></details>
+
+<!-- Greedy -->
+<details><summary>5.13 Greedy <span class="tag">prove it</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> At every step grab the option that looks best <i>right now</i>, and never reconsider. It is fast and simple, but it is only correct when a good-now choice can never ruin the future. You must convince yourself of that.</div><div class="row"><span class="k">🖼 Real-life picture</span> Making change for 41 cents with US coins: take the biggest coin that fits each time. Works! But with coins {1, 3, 4} and amount 6 the biggest-first trick gives 4+1+1 (3 coins) when 3+3 (2 coins) is better, so greedy fails there and you need DP.</div><div class="row"><span class="k">❓ Ask yourself</span> “Can I sort by something and then just sweep once? Can I argue: if the best answer didn't make my choice, swapping my choice in would not make it worse?”</div></div><h4>Tiny walk-through: Jump Game: can you reach the end of [2, 3, 1, 1, 4]?</h4><pre class="trace"><code>furthest = 0
+i=0: reachable (0 &lt;= furthest 0). furthest = max(0, 0+2) = 2
+i=1: reachable. furthest = max(2, 1+3) = 4   (4 is the last index)
+=&gt; true. One pass, no backtracking, no table.</code></pre><h4>The code template</h4>
+<p><b>Use when:</b> a locally best choice never hurts the global optimum. Danger: greedy <i>looks</i> right on examples and fails on one case. Always try to prove with an <b>exchange argument</b> ("if an optimal solution doesn't take my choice, swap it in and it's no worse").</p>
+<div class="tablewrap"><table>
+<tr><th>Greedy shape</th><th>Examples</th></tr>
+<tr><td>Track the furthest reachable point</td><td><span class="q">Q023</span> Jump Game</td></tr>
+<tr><td>Sort by end, take earliest finish</td><td><span class="q">Q240</span> <span class="q">Q226</span> <span class="q">Q126</span></td></tr>
+<tr><td>Sort by a custom comparator</td><td><span class="q">Q183</span> Largest Number (compare a+b vs b+a), <span class="q">Q251</span> Most Profit Assigning Work</td></tr>
+<tr><td>Running total; reset when it goes negative</td><td><span class="q">Q217</span> Gas Station, <span class="q">Q008</span> Kadane</td></tr>
+<tr><td>Count-based scheduling (most frequent first)</td><td><span class="q">Q038</span> Task Scheduler, <span class="q">Q211</span> Longest Happy String</td></tr>
+<tr><td>Take every upward move</td><td><span class="q">Q156</span> Stock II</td></tr>
+<tr><td>Balance counters left to right</td><td><span class="q">Q130</span> <span class="q">Q138</span> <span class="q">Q218</span> <span class="q">Q177</span></td></tr>
+<tr><td>Only the ends matter</td><td><span class="q">Q258</span> Removing Min and Max</td></tr>
+<tr><td>Median minimises total |x − m|</td><td><span class="q">Q048</span> Min Moves II</td></tr>
+</table></div>
+<p><b>Greedy vs DP:</b> if the problem asks for "number of ways" or you can construct a counterexample for greedy, use DP. Coin Change (<span class="q">Q207</span>) is the classic case: greedy fails for arbitrary coins.</p>
+</div></details>
+
+<!-- Bits -->
+<details><summary>5.14 Bit manipulation <span class="tag">XOR · masks</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> Numbers are rows of on/off switches (bits). Bit tricks let you flip, test, or combine many switches in one step. XOR is the star: doing it twice with the same number cancels it out.</div><div class="row"><span class="k">🖼 Real-life picture</span> A light switch: flip it twice and it is back to where it started. So if every number appears twice except one, flipping them all leaves only the odd one out.</div><div class="row"><span class="k">❓ Ask yourself</span> “Does it say ‘without + or *’, ‘appears twice except one’, ‘powers of two’, or are the values tiny sets I can store as a mask?”</div></div><h4>Tiny walk-through: single number in [4, 1, 2, 1, 2]</h4><pre class="trace"><code>4 ^ 1 ^ 2 ^ 1 ^ 2
+= 4 ^ (1 ^ 1) ^ (2 ^ 2)     order doesn't matter for XOR
+= 4 ^ 0 ^ 0 = 4
+No map, no sorting: O(n) time and O(1) space.</code></pre><h4>The code template</h4>
+<pre><code>x &amp; (x - 1)      // clear lowest set bit  (x &amp; (x-1)) == 0  =&gt; power of two (x&gt;0)
+x &amp; -x           // isolate lowest set bit
+x ^ x == 0, x ^ 0 == x          // pairs cancel: single number
+(x &gt;&gt; i) &amp; 1      // test bit i      x | (1 &lt;&lt; i) set     x &amp; ~(1 &lt;&lt; i) clear
+Integer.bitCount(x), Integer.numberOfTrailingZeros(x)</code></pre>
+<ul>
+ <li><span class="q">Q094</span> Sum of Two Integers: <code>sum = a ^ b</code>, <code>carry = (a &amp; b) &lt;&lt; 1</code>, repeat.</li>
+ <li><span class="q">Q231</span> Max XOR: binary Trie, or prefix-set check bit by bit from the top.</li>
+ <li><span class="q">Q184</span>, <span class="q">Q215</span>, <span class="q">Q236</span>: bit-by-bit reasoning – "each bit is independent" is the key insight.</li>
+ <li><b>Bitmask as a set</b>: represent subset of ≤ 20 items in an int → bitmask DP, visited states.</li>
+</ul>
+</div></details>
+
+<!-- Math -->
+<details><summary>5.15 Math &amp; number theory <span class="tag">formulas</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> Many ‘slow’ problems have a formula or a halving trick hiding inside. If you understand the maths of the thing being counted, you can skip the loop.</div><div class="row"><span class="k">🖼 Real-life picture</span> To compute 2^8 you do not multiply eight times: square three times (2 → 4 → 16 → 256). That is the same idea as binary search, applied to powers.</div><div class="row"><span class="k">❓ Ask yourself</span> “Is n huge (10^9 or more)? Does the answer involve divisibility, primes, powers, or digits?”</div></div><h4>Tiny walk-through: trailing zeros of 25!</h4><pre class="trace"><code>each trailing zero = one factor 10 = one factor 2 and one factor 5
+factors of 2 are plentiful, so just count factors of 5 in 1..25
+multiples of 5 : 25/5  = 5
+multiples of 25: 25/25 = 1 (these hide a second 5)
+total = 6 zeros. We never multiplied anything.</code></pre><h4>The code template</h4>
+<ul>
+ <li><b>Fast power</b> (binary exponentiation) O(log n): <span class="q">Q036</span> Pow(x,n), <span class="q">Q124</span> Count Good Numbers (mod pow).</li>
+ <li><b>Counting zeros of n!</b>: count factors of 5 → <code>n/5 + n/25 + …</code> → <span class="q">Q090</span>.</li>
+ <li><b>Sieve of Eratosthenes</b> O(n log log n) → <span class="q">Q243</span> Count Primes.</li>
+ <li><b>Overflow safety</b>: <span class="q">Q027</span> Reverse Integer, <span class="q">Q030</span> atoi, <span class="q">Q091</span> Divide (use long, or shift-subtract).</li>
+ <li><b>Modular arithmetic</b>: <code>(a+b)%M</code>, <code>(a*b)%M</code> with long; negative mod fix; modular inverse via Fermat <code>a^(M−2)</code> when M is prime.</li>
+ <li><b>Combinatorics</b> (nCr with factorials mod p): <span class="q">Q179</span>.</li>
+ <li><b>Roman / digits conversion</b>: table-driven → <span class="q">Q196</span>.</li>
+</ul>
+</div></details>
+
+<!-- Design -->
+<details><summary>5.16 Data-structure design <span class="tag">combine structures</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> Design problems ask you to build a small class that does several operations fast. The trick is to glue <b>two ordinary structures together</b>, so one covers the other's weakness.</div><div class="row"><span class="k">🖼 Real-life picture</span> A hash map finds things instantly but has no sense of order. A linked list knows the order but is slow to search. Glue them together and you get both: instant lookup <i>and</i> “who is oldest?”. That's an LRU cache.</div><div class="row"><span class="k">❓ Ask yourself</span> “Which operations must be O(1)? Which structure is fast at each? Can one structure hold a pointer into the other?”</div></div><h4>Tiny walk-through: LRU cache with capacity 2</h4><pre class="trace"><code>put(1,A)  list: [1]
+put(2,B)  list: [2,1]           front = most recently used
+get(1)    list: [1,2]           1 moved to the front
+put(3,C)  full! evict the back (2) -&gt; list: [3,1]
+Map gives O(1) find of the node; list gives O(1) move-to-front and remove-from-back.</code></pre><h4>The code template</h4>
+<p>Problem = "support operations X, Y, Z all in O(1) / O(log n)". Solution = <b>combine two structures where each covers the other's weakness</b>.</p>
+<div class="tablewrap"><table>
+<tr><th>Need</th><th>Combine</th><th>Files</th></tr>
+<tr><td>O(1) get + O(1) evict oldest</td><td>HashMap + doubly linked list</td><td><span class="q">Q076</span> LRU</td></tr>
+<tr><td>Frequency + recency</td><td>HashMap + freq → linked-set buckets</td><td><span class="q">Q125</span> LFU</td></tr>
+<tr><td>O(1) random element + O(1) delete</td><td>ArrayList + HashMap(value → index); swap with last on delete</td><td><span class="q">Q072</span></td></tr>
+<tr><td>O(1) get-min</td><td>Stack storing (value, minSoFar)</td><td><span class="q">Q087</span></td></tr>
+<tr><td>Value at a timestamp</td><td>HashMap of key → sorted list + binary search</td><td><span class="q">Q145</span></td></tr>
+<tr><td>Weighted random</td><td>Prefix sums + binary search</td><td><span class="q">Q098</span></td></tr>
+<tr><td>Dynamic ranges</td><td>TreeMap</td><td><span class="q">Q118</span></td></tr>
+<tr><td>Linked list API</td><td>Sentinel head + size</td><td><span class="q">Q201</span></td></tr>
+</table></div>
+</div></details>
+
+<!-- Strings & parsing -->
+<details><summary>5.17 Strings, parsing &amp; matrix simulation <span class="tag">careful coding</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> These problems are not about one clever trick, they are about being careful: write down the rules first, then code each rule as its own case. Strings and matrices punish sloppy indexes.</div><div class="row"><span class="k">🖼 Real-life picture</span> Following a recipe with exact steps. Skip one step (or mix up row and column) and the result is wrong.</div><div class="row"><span class="k">❓ Ask yourself</span> “What are all the cases? What are the index boundaries? What happens at the edges and when the input is empty?”</div></div><h4>Tiny walk-through: longest palindrome in “babad” by expanding around each centre</h4><pre class="trace"><code>centre at 'a' (index 1): compare left 'b' and right 'b' -&gt; match, expand
+                         compare left (outside) -&gt; stop
+                         palindrome "bab" length 3
+centre at 'b' (index 2): 'a' vs 'a' ... "aba" also length 3
+Every palindrome has a centre, so try each centre (2n-1 of them, including between letters).</code></pre><h4>The code template</h4>
+<ul>
+ <li><b>Palindromes</b>: expand around centre (O(n²), simple) or DP; Manacher is O(n) → <span class="q">Q013</span>.</li>
+ <li><b>Rolling hash / Rabin–Karp</b>: compare substrings in O(1) → <span class="q">Q034</span>; <b>KMP / Z</b> pattern matching.</li>
+ <li><b>Parsers &amp; state machines</b>: write the grammar, then code one state per branch → <span class="q">Q030</span> atoi, <span class="q">Q216</span> Valid Number, <span class="q">Q140</span> Lisp Expression, <span class="q">Q105</span> Calculator III.</li>
+ <li><b>Matrix</b>: rotate = transpose + reverse rows (<span class="q">Q159</span>); spiral = four shrinking boundaries (<span class="q">Q095</span>); set-zeros in O(1) space = use first row/col as markers (<span class="q">Q202</span>); zigzag by row index bouncing (<span class="q">Q014</span>).</li>
+ <li><b>Use <code>StringBuilder</code></b> – never <code>s += c</code> in a loop (O(n²)).</li>
+</ul>
+</div></details>
+
+<!-- SQL -->
+<details><summary>5.18 SQL patterns <span class="tag">9 files</span></summary><div class="body"><div class="plain"><div class="row"><span class="k">💡 In plain words</span> SQL describes <i>what</i> you want, not how. Think in steps: pick the rows (WHERE), group them (GROUP BY), compute (SUM/COUNT), then rank or compare (window functions).</div><div class="row"><span class="k">🖼 Real-life picture</span> A spreadsheet: filter rows, group by a column, then add a ‘rank within group’ column without collapsing the rows. That ‘rank without collapsing’ is what <code>OVER (PARTITION BY …)</code> does.</div><div class="row"><span class="k">❓ Ask yourself</span> “Do I need one row per group (GROUP BY), or all rows plus a rank / previous row (window function)?”</div></div><h4>Tiny walk-through: 2nd highest salary in each department</h4><pre class="trace"><code>step 1  rank within each department:
+        DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rk
+step 2  keep rows where rk = 2
+DENSE_RANK keeps ties together: salaries 100,100,90 -&gt; ranks 1,1,2.</code></pre><h4>The code template</h4>
+<ul>
+ <li><b>Top-N per group / ranking</b>: <code>DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC)</code> → <span class="q">Q195</span> Dept Highest Salary, <span class="q">Q198</span> Rank Scores, <span class="q">Q248</span> Second Highest.</li>
+ <li><b>Consecutive rows</b>: self-join on <code>id+1</code> or <code>LAG/LEAD</code> → <span class="q">Q123</span>.</li>
+ <li><b>Conditional aggregation</b>: <code>SUM(CASE WHEN … THEN 1 ELSE 0 END)</code>, <code>GROUP BY month, country</code> → <span class="q">Q191</span>, <span class="q">Q257</span>, <span class="q">Q249</span>.</li>
+ <li><b>Latest row per key</b>: subquery on <code>MAX(date)</code> or <code>ROW_NUMBER()</code> → <span class="q">Q244</span>, <span class="q">Q252</span>.</li>
+ <li>Remember: <code>LEFT JOIN</code> to keep rows with no match; filter in <code>ON</code>, not <code>WHERE</code>, to preserve them; <code>NULL</code> comparisons need <code>IS NULL</code>.</li>
+</ul>
+</div></details>
+
+<details><summary>5.19 Easily confused pairs: how to choose <span class="tag g">read this</span></summary><div class="body">
+<div class="plain"><div class="row"><span class="k">💡 Why</span> Many patterns look alike. These are the choices beginners get wrong most often, with the one question that settles each.</div></div>
+<div class="tablewrap"><table>
+<tr><th>Choosing between…</th><th>Deciding question</th><th>Rule of thumb</th></tr>
+<tr><td>Sliding window <b>vs</b> prefix sum + map</td><td>Can the numbers be negative?</td><td>All positive / counts → window. Negatives allowed → prefix sum + map.</td></tr>
+<tr><td>Two pointers <b>vs</b> hash map</td><td>Is the data sorted (or can I sort it without breaking the answer)?</td><td>Sorted, O(1) space wanted → two pointers. Unsorted and need original indexes → map.</td></tr>
+<tr><td>BFS <b>vs</b> DFS</td><td>Do I need the <i>shortest</i> number of steps?</td><td>Shortest in steps → BFS. Just “is it reachable / count regions / explore all” → DFS (or BFS, both work).</td></tr>
+<tr><td>BFS <b>vs</b> Dijkstra</td><td>Do edges have different costs?</td><td>All equal cost → BFS. Different non-negative costs → Dijkstra.</td></tr>
+<tr><td>DFS <b>vs</b> Union-Find</td><td>Is the graph fixed, or are links being added over time?</td><td>Fixed, one question → DFS. Links arriving, many “same group?” questions → Union-Find.</td></tr>
+<tr><td>Greedy <b>vs</b> DP</td><td>Can I find a small input where the “best-looking” choice is wrong?</td><td>If a counterexample exists, or you are counting ways → DP. If a swap argument proves it → greedy.</td></tr>
+<tr><td>Backtracking <b>vs</b> DP</td><td>Do I need every actual solution, or only a number / best value?</td><td>List them all → backtracking. Count or optimise with repeated sub-problems → DP.</td></tr>
+<tr><td>Heap <b>vs</b> sorting</td><td>Do items keep arriving, or do I only need the top K?</td><td>One-time full order → sort. Streaming, top K, repeated “next best” → heap.</td></tr>
+<tr><td>Stack <b>vs</b> queue</td><td>Do I need the most recent (nesting, undo) or the oldest (levels, fairness)?</td><td>Last in first out → stack. First in first out → queue / BFS.</td></tr>
+<tr><td>Binary search <b>vs</b> linear scan</td><td>Is there a yes/no test whose answers flip only once (no,no,no,yes,yes)?</td><td>Yes → binary search, even if the array itself is not sorted.</td></tr>
+<tr><td>Recursion <b>vs</b> iteration (trees)</td><td>Is depth huge (like 10^5, a skewed tree)?</td><td>Normal depth → recursion is simplest. Very deep → use an explicit stack.</td></tr>
+</table></div>
+</div></details>
+</section>
+
+<!-- ============================================================ -->
+<section id="dp">
+<h2>6. Dynamic programming – the full method</h2>
+<p class="lead">DP is not a trick and not magic. It is <b>recursion + a notebook</b>: solve a big problem by solving smaller versions of the same problem, and write each answer down so you never solve the same one twice.</p>
+
+<div class="plain">
+<div class="row"><span class="k">💡 In plain words</span> If you can describe the answer to a big problem using the answers to smaller copies of it, and those smaller copies repeat, then write the answers in a table and fill it from small to big.</div>
+<div class="row"><span class="k">🖼 Real-life picture</span> Climbing a staircase and asking “how many ways to reach step 10?”. You don't count from scratch: ways(10) = ways(9) + ways(8). Each of those is also a smaller question. Writing the answers on a sticky note per step is DP.</div>
+<div class="row"><span class="k">❓ Ask yourself</span> “If someone magically told me the answer for every smaller case, could I get the answer for this one in a single step?” If yes, you have your transition.</div>
+</div>
+
+<h3>6.0 Do I even need DP? (the 3 tests)</h3>
+<div class="tablewrap"><table>
+<tr><th>Test</th><th>Question</th><th>If yes…</th></tr>
+<tr><td>1. Question shape</td><td>Does it ask <b>how many ways</b>, <b>minimum / maximum</b> of something, or <b>is it possible</b> (true/false) over many choices?</td><td>DP or greedy candidate</td></tr>
+<tr><td>2. Choices</td><td>At each step do you pick between a few options (take / skip, left / right, which coin, which split point)?</td><td>The options are your transition</td></tr>
+<tr><td>3. Repeats</td><td>If you write the plain recursion, are the same arguments called again and again?</td><td>Memoise it – that <i>is</i> DP</td></tr>
+</table></div>
+<div class="warn"><b>Not DP</b>If one local choice is always safe (provable) → greedy is simpler. If you must <i>list</i> every solution, not count them → backtracking. If it's a graph and the “steps” are moves → BFS/Dijkstra.</div>
+
+<h3>6.1 The 5-step recipe (with a full example)</h3>
+<div class="card">
+<ol>
+ <li><b>State</b> – what is the smallest set of facts that fully describes a sub-problem? (an index <code>i</code>; two indexes <code>(i,j)</code>; <code>(i, remaining)</code>; <code>(i, holding?)</code>)</li>
+ <li><b>Meaning</b> – say in one sentence what <code>dp[state]</code> stores. If you cannot say it, you are not ready to code.</li>
+ <li><b>Transition</b> – how does <code>dp[state]</code> come from smaller states? This is the choice made at this step.</li>
+ <li><b>Base cases &amp; order</b> – the smallest states you know directly; fill so that dependencies are ready.</li>
+ <li><b>Answer</b> – which cell holds the final answer? (<code>dp[n]</code>, the max of all cells, <code>dp[n][m]</code>…)</li>
+</ol>
+</div>
+
+<h4>Example: House Robber [2, 7, 9, 3, 1] – no two adjacent houses</h4>
+<pre class="trace"><code>1 State     : i = how many houses we have looked at
+2 Meaning   : dp[i] = most money from the first i houses
+3 Transition: for house i we either
+              skip it -&gt; dp[i-1]
+              rob it  -&gt; dp[i-2] + money[i]     (can't use house i-1)
+              dp[i] = max(skip, rob)
+4 Base      : dp[0] = 0, dp[1] = money[0]
+5 Answer    : dp[n]
+
+house money : 2   7   9   3   1
+dp[1] = 2
+dp[2] = max(2, 0+7)      = 7
+dp[3] = max(7, 2+9)      = 11
+dp[4] = max(11, 7+3)     = 11
+dp[5] = max(11, 11+1)    = 12   &lt;- answer</code></pre>
+
+<h3>6.2 From plain recursion to DP – the safest way to write it</h3>
+<p>Don't try to see the table first. Do this instead:</p>
+<ol class="steps">
+ <li><b>Write the brute-force recursion</b> exactly as you'd explain it. Ignore speed.</li>
+ <li><b>List the arguments that change.</b> They are the state. Everything else is a constant.</li>
+ <li><b>Add a memo</b> (array or HashMap) keyed by those arguments. Check it first, store before returning. That is already a correct DP (“top-down”).</li>
+ <li><b>Optionally convert to a table</b> (“bottom-up”): loop in the order that makes every dependency already computed. Then shrink memory if you only need the last row.</li>
+</ol>
+<pre><code>// Step 1: plain recursion for Coin Change (min coins) - exponential
+int f(int amt) {
+    if (amt == 0) return 0;
+    int best = INF;
+    for (int c : coins) if (c &lt;= amt) best = Math.min(best, 1 + f(amt - c));
+    return best;
+}
+// Step 3: add memo -&gt; O(amount * coins)
+int[] memo = new int[amount + 1];            // memo[a] = answer for amount a, -1 = unknown
+int f(int amt) {
+    if (amt == 0) return 0;
+    if (memo[amt] != -1) return memo[amt];   // already solved
+    int best = INF;
+    for (int c : coins) if (c &lt;= amt) best = Math.min(best, 1 + f(amt - c));
+    return memo[amt] = best;                 // write it down
+}
+// Step 4: bottom-up, same thing as a loop
+int[] dp = new int[amount + 1]; Arrays.fill(dp, INF); dp[0] = 0;
+for (int a = 1; a &lt;= amount; a++)
+    for (int c : coins) if (c &lt;= a) dp[a] = Math.min(dp[a], dp[a - c] + 1);</code></pre>
+
+<div class="tablewrap"><table>
+<tr><th></th><th>Top-down (memo)</th><th>Bottom-up (table)</th></tr>
+<tr><td>Feels like</td><td>Natural recursion</td><td>Loops</td></tr>
+<tr><td>Computes</td><td>Only the states actually needed</td><td>Every state</td></tr>
+<tr><td>Risks</td><td>Deep recursion → stack overflow (n ≥ ~10^4)</td><td>Getting loop order wrong</td></tr>
+<tr><td>Space trick</td><td>Hard</td><td>Easy (rolling row / variables)</td></tr>
+<tr><td>Best for</td><td>First draft, tricky transitions, sparse states</td><td>Final fast version, big inputs</td></tr>
+</table></div>
+
+<h3>6.3 Counting vs. optimising vs. yes/no – how the transition changes</h3>
+<div class="tablewrap"><table>
+<tr><th>Question type</th><th>Combine sub-answers with</th><th>Base case</th><th>Example</th></tr>
+<tr><td>How many ways</td><td><b>+</b> (add)</td><td><code>dp[0] = 1</code> (one way to do nothing)</td><td><span class="q">Q223</span> Unique Paths, <span class="q">Q148</span> Coin Change II, <span class="q">Q135</span> Decode Ways</td></tr>
+<tr><td>Minimum cost / count</td><td><b>min(…)+cost</b></td><td><code>dp[0] = 0</code>, others INF</td><td><span class="q">Q207</span> Coin Change, <span class="q">Q151</span> Min Path Sum</td></tr>
+<tr><td>Maximum value</td><td><b>max(…)+gain</b></td><td><code>dp[0] = 0</code> (or −INF if “must use”)</td><td><span class="q">Q084</span> House Robber, <span class="q">Q008</span> Max Subarray</td></tr>
+<tr><td>Is it possible</td><td><b>OR</b> (any sub-state true)</td><td><code>dp[0] = true</code></td><td><span class="q">Q049</span> Partition Equal Subset, <span class="q">Q224</span> Word Break</td></tr>
+<tr><td>Best play (two players)</td><td><b>max(me) − their best</b></td><td>single item = its value</td><td><span class="q">Q235</span> Stone Game</td></tr>
+</table></div>
+<div class="warn"><b>INF trap</b>Use a safe “infinity” like <code>amount + 1</code> or <code>Integer.MAX_VALUE / 2</code>, and check “unreachable” before adding 1. <code>Integer.MAX_VALUE + 1</code> becomes negative and silently wins every <code>min</code>.</div>
+
+<h3>6.4 The families, one by one</h3>
+<p class="lead">For each: what the state looks like, the transition, a traced example, and your files. Tap to open.</p>
+
+<details open><summary>A. Linear “take or skip” DP <span class="tag">1-D</span></summary><div class="body">
+<div class="plain">
+<div class="row"><span class="k">💡 In plain words</span> Walk along the items one at a time. For each item decide: skip it, take it, or extend what you had before.</div>
+<div class="row"><span class="k">❓ Ask yourself</span> “Does the best answer up to item i depend only on the best answers for items just before i?”</div>
+</div>
+<h4>A1. Skip or take (House Robber) – traced above in 6.1</h4>
+<h4>A2. “Best ending here” (Kadane, Max Subarray)</h4>
+<pre class="trace"><code>nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+cur = best sum of a subarray that MUST end at this index
+cur = max(x, cur + x)      ("start fresh here" or "extend yesterday's")
+
+x=-2 cur=-2 best=-2
+x= 1 cur= 1 best= 1       (fresh start beats -2+1)
+x=-3 cur=-2 best= 1
+x= 4 cur= 4 best= 4
+x=-1 cur= 3 best= 4
+x= 2 cur= 5 best= 5
+x= 1 cur= 6 best= 6   &lt;- answer
+x=-5 cur= 1 best= 6
+x= 4 cur= 5 best= 6</code></pre>
+<p><b>Why “must end here”?</b> It makes the state precise: the best subarray overall is the max over all “ends”. This idea (a <i>dp that must end at i</i>, then take the max over i) is used in LIS, longest valid parentheses, longest arithmetic subsequence, etc.</p>
+<h4>A3. Count ways with small steps (Decode Ways)</h4>
+<pre class="trace"><code>"226"  dp[i] = ways to decode the first i chars
+dp[0] = 1
+dp[1] : '2'    valid          -&gt; dp[0]            = 1     ("B")
+dp[2] : '2'    valid          -&gt; + dp[1]          = 1
+        "22"   valid (10..26) -&gt; + dp[0]          = 2     ("BB", "V")
+dp[3] : '6'    valid          -&gt; + dp[2]          = 2
+        "26"   valid          -&gt; + dp[1]          = 3     ("BBF","VF","BZ")
+answer 3.   Rule: add the 1-char way if the char is not '0';
+                  add the 2-char way if the pair is 10..26.</code></pre>
+<p><b>Your files:</b> <span class="q">Q084</span> House Robber, <span class="q">Q147</span> House Robber II (circular: run twice, once without first, once without last), <span class="q">Q008</span> Max Subarray, <span class="q">Q189</span> Circular Subarray (max(Kadane, total − min Kadane)), <span class="q">Q194</span> Max Product Subarray (keep max <i>and</i> min because a negative flips them), <span class="q">Q141</span> one deletion, <span class="q">Q135</span> Decode Ways, <span class="q">Q212</span> Best Sightseeing Pair, <span class="q">Q111</span> Alternating Subsequence Sum, <span class="q">Q254</span> Positive Product, <span class="q">Q119</span> Arithmetic Subsequence (map keyed by value).</p>
+</div></details>
+
+<details><summary>B. Grid / path DP <span class="tag">2-D table</span></summary><div class="body">
+<div class="plain">
+<div class="row"><span class="k">💡 In plain words</span> Each cell's answer comes from its neighbours above and to the left (you can only arrive from there). Fill the grid row by row.</div>
+<div class="row"><span class="k">🖼 Real-life picture</span> Counting walking routes through city blocks: routes to a corner = routes to the corner above + routes to the corner on the left.</div>
+</div>
+<pre class="trace"><code>Unique Paths 3 x 3 (move right/down).  dp[r][c] = dp[r-1][c] + dp[r][c-1]
+first row and first column are all 1 (only one straight way)
+
+ 1  1  1
+ 1  2  3          2 = 1+1,   3 = 2+1
+ 1  3  6          3 = 2+1,   6 = 3+3   &lt;- answer 6</code></pre>
+<pre class="trace"><code>Min Path Sum   grid:  1 3 1      dp[r][c] = grid[r][c] + min(up, left)
+                      1 5 1
+                      4 2 1
+ 1  4  5
+ 2  7  6
+ 6  8  7   &lt;- answer 7  (path 1 -&gt; 3 -&gt; 1 -&gt; 1 -&gt; 1)</code></pre>
+<div class="tip"><b>Go backwards when the future constrains the past</b>Dungeon Game (<span class="q">Q128</span>): you must never drop to 0 HP, so what you need <i>now</i> depends on what lies <i>ahead</i>. Compute from the princess back to the start: <code>need[r][c] = max(1, min(need[r+1][c], need[r][c+1]) − grid[r][c])</code>.</div>
+<p><b>Your files:</b> <span class="q">Q223</span> Unique Paths, <span class="q">Q151</span> Min Path Sum, <span class="q">Q035</span> Maximal Square (<code>min(up, left, diag)+1</code>), <span class="q">Q128</span> Dungeon Game, <span class="q">Q077</span> Longest Increasing Path (memoised DFS because moves go in four directions).</p>
+</div></details>
+
+<details><summary>C. Knapsack family (items × capacity) <span class="tag">choose items to hit a number</span></summary><div class="body">
+<div class="plain">
+<div class="row"><span class="k">💡 In plain words</span> You have items and a target (a weight, a sum, an amount). For each item decide in or out, and record which totals are reachable.</div>
+<div class="row"><span class="k">🖼 Real-life picture</span> Packing a bag with a weight limit, or paying a bill with the coins in your pocket.</div>
+</div>
+<div class="tablewrap"><table>
+<tr><th>Type</th><th>Rule</th><th>1-D loop order</th><th>Files</th></tr>
+<tr><td><b>0/1</b> – each item once</td><td>take it (once) or leave it</td><td>items outer; capacity <b>downwards</b></td><td><span class="q">Q049</span>, <span class="q">Q139</span></td></tr>
+<tr><td><b>Unbounded</b> – reuse allowed, <i>min items</i></td><td>any coin any number of times</td><td>amount ascending; any order</td><td><span class="q">Q207</span>, <span class="q">Q228</span></td></tr>
+<tr><td><b>Unbounded</b> – count <i>combinations</i></td><td>{1,2} same as {2,1}</td><td>coins <b>outer</b>, amount ascending</td><td><span class="q">Q148</span></td></tr>
+<tr><td>Count <i>ordered</i> sequences</td><td>{1,2} differs from {2,1}</td><td>amount <b>outer</b>, coins inner</td><td><span class="q">Q219</span></td></tr>
+</table></div>
+<pre class="trace"><code>Partition Equal Subset Sum, nums = [1, 5, 11, 5], total 22 -&gt; target 11
+reachable sums (start with just 0):
+after item 1 : {0, 1}
+after item 5 : {0, 1, 5, 6}
+after item 11: {0, 1, 5, 6, 11, 12, 16, 17}   &lt;- 11 is reachable -&gt; true
+(Code: dp[s] |= dp[s - x], looping s downwards so x is used at most once.)</code></pre>
+<pre class="trace"><code>Coin Change, coins {1, 3, 4}, amount 6   dp[a] = fewest coins for amount a
+dp[0]=0
+dp[1]=1                 (1)
+dp[2]=2                 (1+1)
+dp[3]=1                 (3)
+dp[4]=1                 (4)
+dp[5]=2                 (4+1)
+dp[6]=min(dp[5]+1, dp[3]+1, dp[2]+1) = min(3, 2, 3) = 2   (3+3)  &lt;- greedy would say 3</code></pre>
+<div class="warn"><b>Why the loop direction matters</b>0/1: iterating capacity <i>upwards</i> lets the same item be added several times in one pass (it becomes unbounded). Iterating <i>downwards</i> keeps the “before this item” values intact.</div>
+</div></details>
+
+<details><summary>D. Two-sequence DP (strings) <span class="tag">(i, j)</span></summary><div class="body">
+<div class="plain">
+<div class="row"><span class="k">💡 In plain words</span> Compare two strings one character at a time. The answer for “first i letters of A and first j letters of B” depends on whether the last two letters match.</div>
+<div class="row"><span class="k">🖼 Real-life picture</span> A “diff” tool comparing two versions of a file: match a line, or insert / delete / change one.</div>
+</div>
+<pre class="trace"><code>LCS of "abcde" and "ace"     dp[i][j] = LCS of first i of A and first j of B
+match   -&gt; dp[i][j] = dp[i-1][j-1] + 1
+no match-&gt; dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+
+        ""  a  c  e
+   ""    0  0  0  0
+   a     0  1  1  1
+   b     0  1  1  1
+   c     0  1  2  2
+   d     0  1  2  2
+   e     0  1  2  3   &lt;- answer 3  ("ace")</code></pre>
+<h4>Edit Distance – three moves, take the cheapest</h4>
+<pre><code>dp[i][j] = min edits to turn first i chars of A into first j chars of B
+if A[i-1] == B[j-1]:  dp[i][j] = dp[i-1][j-1]                    // free
+else: dp[i][j] = 1 + min( dp[i-1][j],     // delete from A
+                          dp[i][j-1],     // insert into A
+                          dp[i-1][j-1] )  // replace
+dp[i][0] = i  (delete all)      dp[0][j] = j  (insert all)</code></pre>
+<p><b>Your files:</b> <span class="q">Q114</span> LCS, <span class="q">Q206</span> Edit Distance, <span class="q">Q083</span> Distinct Subsequences (<code>dp[i][j] = dp[i-1][j] + (match ? dp[i-1][j-1] : 0)</code>), <span class="q">Q193</span> Regex Matching (the <code>*</code> means “zero copies” <code>dp[i][j-2]</code> or “one more copy” <code>dp[i-1][j]</code>), <span class="q">Q165</span> Distinct Subsequences II, <span class="q">Q224</span> Word Break (1-D: <code>dp[i] = OR dp[j] &amp;&amp; word(j..i)</code>), <span class="q">Q234</span> Longest Valid Parentheses.</p>
+</div></details>
+
+<details><summary>E. Longest increasing subsequence (LIS) <span class="tag">O(n²) → O(n log n)</span></summary><div class="body">
+<div class="plain">
+<div class="row"><span class="k">💡 In plain words</span> Pick numbers (keeping their order, gaps allowed) that keep going up, as many as possible. Not the same as a subarray.</div>
+<div class="row"><span class="k">🖼 Real-life picture</span> Stacking cards where each must be strictly bigger than the one below. Keep, for every stack height, the smallest top card so far, because a small top leaves more room to grow.</div>
+</div>
+<pre class="trace"><code>O(n^2) version:  dp[i] = 1 + max(dp[j]) for j &lt; i with a[j] &lt; a[i]
+
+O(n log n) "tails" version.  tails[k] = smallest last number of any increasing
+subsequence of length k+1.   For each x: find first tail &gt;= x and overwrite it
+(or append if x is bigger than all).
+
+a = [10, 9, 2, 5, 3, 7, 101, 18]
+10        -&gt; [10]
+9         -&gt; [9]
+2         -&gt; [2]
+5         -&gt; [2, 5]
+3         -&gt; [2, 3]         (3 replaces 5: a smaller tail is better)
+7         -&gt; [2, 3, 7]
+101       -&gt; [2, 3, 7, 101]
+18        -&gt; [2, 3, 7, 18]  length 4 = answer
+Note: the tails array is NOT the actual subsequence, only its length is meaningful.</code></pre>
+<p><b>Your files:</b> <span class="q">Q019</span> Russian Doll (sort width ↑, height ↓ for ties, LIS on height), <span class="q">Q113</span> Longest String Chain, <span class="q">Q119</span>. Same idea with a sort: <span class="q">Q079</span> Job Scheduling (sort by end, binary search the last compatible job).</p>
+</div></details>
+
+<details><summary>F. Interval DP <span class="tag">dp[l][r]</span></summary><div class="body">
+<div class="plain">
+<div class="row"><span class="k">💡 In plain words</span> The answer for a stretch of the array depends on the answers for smaller stretches inside it. Solve all length-1 stretches, then length-2, and so on.</div>
+<div class="row"><span class="k">🖼 Real-life picture</span> Merging piles of stones: the cost of merging a whole row depends on where the last merge splits it into two smaller rows.</div>
+</div>
+<div class="tip"><b>The key trick: think about the LAST action, not the first</b>Burst Balloons (<span class="q">Q237</span>): if you ask “which balloon do I burst first?”, neighbours change and sub-problems stay tangled. If you ask “which balloon is burst <i>last</i> in this range?”, its neighbours are the fixed range ends, and the two sides become independent.</div>
+<pre class="trace"><code>Burst Balloons [3, 1, 5], padded with 1 on both ends: [1, 3, 1, 5, 1]
+dp[l][r] = best coins bursting everything strictly between l and r
+dp[l][r] = max over k (last to burst) of  dp[l][k] + dp[k][r] + a[l]*a[k]*a[r]
+
+last = 1  -&gt; best 9
+last = 3  -&gt; best 33
+last = 5  -&gt; 5 is last: left side {3,1} with walls 1 and 5 = 30, then 1*5*1 = 5  -&gt; 35  &lt;- answer
+Loop order: by increasing length (len = 2,3,4,...), then l, then k.</code></pre>
+<p><b>Your files:</b> <span class="q">Q237</span> Burst Balloons, <span class="q">Q067</span> Allocate Mailboxes, <span class="q">Q235</span> Stone Game (<code>dp[l][r] = max(a[l] − dp[l+1][r], a[r] − dp[l][r−1])</code>: “my gain minus the opponent's best from what's left”).</p>
+</div></details>
+
+<details><summary>G. State-machine DP <span class="tag">extra flag in the state</span></summary><div class="body">
+<div class="plain">
+<div class="row"><span class="k">💡 In plain words</span> When the right choice depends on a situation you are in (holding a stock or not, in cooldown or not), add that situation to the state and keep one number per situation.</div>
+<div class="row"><span class="k">🖼 Real-life picture</span> A traffic light: what you may do depends on the colour. Each colour is a state; the table stores the best result for each.</div>
+</div>
+<pre class="trace"><code>Stock II (unlimited trades), prices [1, 2, 3]
+free = best profit, holding nothing      hold = best profit, holding a share
+day0: free = 0                    hold = -1
+day1: free = max(0, -1+2) = 1     hold = max(-1, 0-2) = -1
+day2: free = max(1, -1+3) = 2     hold = max(-1, 1-3) = -1
+answer = free = 2
+Each day: free = max(free, hold + price) ; hold = max(hold, free - price)</code></pre>
+<p><b>Your files:</b> <span class="q">Q156</span> Stock II, <span class="q">Q111</span>, <span class="q">Q141</span> (state: deleted yet or not), <span class="q">Q194</span> (state: max and min), <span class="q">Q254</span> (state: sign).</p>
+</div></details>
+
+<details><summary>H. DP on trees <span class="tag">post-order</span></summary><div class="body">
+<div class="plain">
+<div class="row"><span class="k">💡 In plain words</span> Every node returns a small summary (usually a pair) about its subtree; the parent combines the children's summaries. The “table” is the call stack.</div>
+</div>
+<pre class="trace"><code>House Robber III: node returns [rob_me, skip_me]
+rob_me  = node.val + skip(left) + skip(right)
+skip_me = max(left) + max(right)          (each child free to do its best)
+
+tree:    3
+        / \
+       2   3
+        \   \
+         3   1
+
+leaf 3 (under 2): (3, 0)      leaf 1: (1, 0)
+node 2 : rob = 2 + 0 + 0 = 2        skip = max(0,0) + max(3,0) = 3     -&gt; (2, 3)
+node 3 : rob = 3 + 0 + 0 = 3        skip = 0 + max(1,0)       = 1     -&gt; (3, 1)
+root 3 : rob = 3 + 3 + 1 = 7        skip = max(2,3)+max(3,1)  = 6     -&gt; answer max(7,6) = 7</code></pre>
+<p>Same “return a tuple, update a global” shape as <span class="q">Q160</span> Max Path Sum.</p>
+</div></details>
+
+<details><summary>I. Bitmask &amp; digit DP, meet in the middle <span class="tag">advanced</span></summary><div class="body">
+<div class="plain">
+<div class="row"><span class="k">💡 In plain words</span> When the state is “which items have I already used?”, store that as a binary number (bit i = item i used). That works when n ≤ ~20 because 2^20 is only about a million.</div>
+</div>
+<ul>
+ <li><b>Bitmask DP:</b> <code>dp[mask]</code> or <code>dp[mask][last]</code> – assign people to jobs, shortest tour visiting all, partition into groups. Loop <code>mask</code> from 0 to 2^n−1; for each unused bit try adding it.</li>
+ <li><b>Digit DP:</b> count numbers ≤ N with some digit property. State <code>(position, tight, extra)</code> where <i>tight</i> = “all digits so far equal N's prefix, so the next digit is capped”.</li>
+ <li><b>Meet in the middle</b> (n ≤ 40): split the array in two halves, list all subset sums of each half (2^20 each), sort, and combine with two pointers → <span class="q">Q082</span>.</li>
+</ul>
+</div></details>
+
+<h3>6.5 How to find the state and transition when you're stuck</h3>
+<div class="tablewrap"><table>
+<tr><th>Trick</th><th>How to ask it</th><th>Example</th></tr>
+<tr><td>Think about the <b>last step</b></td><td>“What was the very last thing that happened to reach this answer?”</td><td>Coin change: last coin used. Burst balloons: last balloon.</td></tr>
+<tr><td><b>Take or skip</b> the current item</td><td>“If I include item i what's left? If I exclude it?”</td><td>House robber, knapsack</td></tr>
+<tr><td>Fix the <b>end</b> position</td><td>“Best answer that ends exactly at i”</td><td>Kadane, LIS, longest valid parentheses</td></tr>
+<tr><td>Add a <b>dimension</b></td><td>“What extra fact do I need to remember so the future is independent of the past?”</td><td>Stock with cooldown, one deletion, remaining stops</td></tr>
+<tr><td><b>Match</b> two sequences</td><td>“Do the last characters of A and B match?”</td><td>LCS, edit distance, regex</td></tr>
+<tr><td><b>Split</b> into a left part and a right part</td><td>“Where is the split point?”</td><td>Interval DP, word break, palindrome partition</td></tr>
+<tr><td>Work <b>backwards</b></td><td>“What must be true just before the goal?”</td><td>Dungeon game</td></tr>
+</table></div>
+
+<h3>6.6 Optimising space (rolling arrays)</h3>
+<div class="plain">
+<div class="row"><span class="k">💡 In plain words</span> If row i only looks at row i−1, you never need the older rows. Keep one row (or just a couple of variables) and overwrite it.</div>
+</div>
+<pre><code>// House Robber: dp[i] only needs dp[i-1], dp[i-2]  -&gt; two variables, O(1) space
+// Grid path: dp[r][c] needs up and left -&gt; one row, updated left to right
+int[] row = new int[cols]; Arrays.fill(row, 1);
+for (int r = 1; r &lt; rows; r++)
+    for (int c = 1; c &lt; cols; c++)
+        row[c] += row[c - 1];            // row[c] is "up", row[c-1] is "left"
+
+// LCS: need previous row and current row -&gt; two rows, swap each iteration
+// 0/1 knapsack: ONE array, loop capacity downwards (so old values aren't overwritten early)</code></pre>
+<div class="warn"><b>Trade-off</b>You lose the ability to rebuild the actual answer (the path / the subsequence) unless you keep the full table or parent pointers. If the question only asks for a number, shrink; if it asks “return the sequence”, keep the table.</div>
+
+<h3>6.7 Getting the actual solution, not just the number</h3>
+<pre><code>// Coin Change: remember which coin gave the best value
+int[] from = new int[amount + 1];
+...  if (dp[a - c] + 1 &lt; dp[a]) { dp[a] = dp[a - c] + 1; from[a] = c; }
+// walk back from the amount
+for (int a = amount; a &gt; 0; a -= from[a]) result.add(from[a]);
+
+// LCS: walk the table from the bottom-right: if chars match go diagonally and keep the char,
+// otherwise move toward the larger neighbour.</code></pre>
+
+<h3>6.8 Complexity in one line</h3>
+<p><b>Time ≈ (number of states) × (work per state).</b> Space ≈ number of states (or one row if you roll).</p>
+<div class="tablewrap"><table>
+<tr><th>DP</th><th>States</th><th>Per state</th><th>Time</th></tr>
+<tr><td>House robber / Kadane</td><td>n</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Coin change</td><td>amount</td><td>#coins</td><td>O(amount · coins)</td></tr>
+<tr><td>LCS / edit distance</td><td>n · m</td><td>O(1)</td><td>O(n · m)</td></tr>
+<tr><td>LIS (basic / tails)</td><td>n</td><td>n / log n</td><td>O(n²) / O(n log n)</td></tr>
+<tr><td>Interval DP</td><td>n²</td><td>n (split points)</td><td>O(n³)</td></tr>
+<tr><td>Bitmask DP</td><td>2ⁿ · n</td><td>n</td><td>O(2ⁿ · n²)</td></tr>
+</table></div>
+
+<h3>6.9 Ten classic mistakes</h3>
+<ol>
+ <li>Cannot state in words what <code>dp[i]</code> means (so the transition is a guess).</li>
+ <li>Wrong base case: 0 vs 1 for counting, INF vs 0 for minimising.</li>
+ <li>Off-by-one between “first i items” (<code>dp[0..n]</code>) and “index i” (<code>dp[0..n-1]</code>). Pick one and stay consistent.</li>
+ <li>Loop order that reads a cell before it is computed.</li>
+ <li>0/1 knapsack looped upwards (item reused) or unbounded looped downwards (item not reused).</li>
+ <li>Counting combinations vs permutations: coins outer vs amount outer.</li>
+ <li>Overflow in counting DPs: use <code>long</code> and take <code>% MOD</code> after each add.</li>
+ <li>Memo key missing a changing argument (so different states share one cell).</li>
+ <li>Forgetting the answer isn't always the last cell (Kadane, LIS: take the max over all cells).</li>
+ <li>Using DP when greedy or a formula is enough – or the reverse.</li>
+</ol>
+<div class="tip"><b>Debug trick</b>Print the whole table for a tiny input and check it against a hand-calculated table. Almost every DP bug is visible in the first wrong cell.</div>
+
+<h3>6.10 Which family is it? Quick decision guide</h3>
+<div class="tablewrap"><table>
+<tr><th>Look at the input / question</th><th>Likely family</th></tr>
+<tr><td>One array, “best / count over a prefix”, choices per element</td><td>A – linear</td></tr>
+<tr><td>Grid, moves only right/down</td><td>B – grid</td></tr>
+<tr><td>“Make exactly/at most amount X from items”</td><td>C – knapsack</td></tr>
+<tr><td>Two strings or two arrays, “match / convert / common”</td><td>D – two-sequence</td></tr>
+<tr><td>“Longest increasing …”, “chain”, “nesting”</td><td>E – LIS</td></tr>
+<tr><td>“Split / merge / burst / remove from a range”, n ≤ ~500</td><td>F – interval</td></tr>
+<tr><td>“Buy/sell”, “with cooldown”, “at most k”, “one deletion”</td><td>G – state machine</td></tr>
+<tr><td>Binary tree with “choose node or not”</td><td>H – tree DP</td></tr>
+<tr><td>n ≤ 20 and “which items used so far”</td><td>I – bitmask</td></tr>
+</table></div>
+
+<h3>6.11 Suggested order to learn DP</h3>
+<ol class="steps">
+ <li><b>Warm-up:</b> Climbing stairs / Fibonacci in 3 forms (recursion, memo, loop).</li>
+ <li><b>1-D:</b> House Robber <span class="q">Q084</span> → Max Subarray <span class="q">Q008</span> → Decode Ways <span class="q">Q135</span> → Circular / product variants.</li>
+ <li><b>Grid:</b> Unique Paths <span class="q">Q223</span> → Min Path Sum <span class="q">Q151</span> → Maximal Square <span class="q">Q035</span> → Dungeon Game <span class="q">Q128</span>.</li>
+ <li><b>Knapsack:</b> Partition Equal Subset <span class="q">Q049</span> → Coin Change <span class="q">Q207</span> → Coin Change II <span class="q">Q148</span> → Perfect Squares <span class="q">Q228</span>.</li>
+ <li><b>Strings:</b> Word Break <span class="q">Q224</span> → LCS <span class="q">Q114</span> → Edit Distance <span class="q">Q206</span> → Distinct Subsequences <span class="q">Q083</span> → Regex <span class="q">Q193</span>.</li>
+ <li><b>LIS &amp; friends:</b> LIS → Russian Doll <span class="q">Q019</span> → Job Scheduling <span class="q">Q079</span>.</li>
+ <li><b>Interval / game:</b> Stone Game <span class="q">Q235</span> → Burst Balloons <span class="q">Q237</span>.</li>
+ <li><b>Advanced:</b> state machines, tree DP, bitmask, digit DP.</li>
+</ol>
+<p>For each problem, write the five recipe lines (state, meaning, transition, base, answer) <b>before</b> writing code. After a few weeks you'll do it in your head.</p>
+
+<div class="warn"><b>DP smells</b>“Count the number of ways”, “minimum cost to”, “maximum profit”, “can you reach / partition”, “longest … subsequence”, and a recursion where the same arguments appear repeatedly. If the recursion tree explodes but has few <i>distinct</i> states → DP.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="hidden">
+<h2>7. Techniques you may not know yet</h2>
+<p class="lead">These show up in "hard" problems and are rarely taught explicitly. Learn the idea once, then you will spot it everywhere.</p>
+
+<details open><summary>Quick wins (learn these first)</summary><div class="body">
+<ul>
+ <li><b>Boyer–Moore voting</b>: find element appearing &gt; n/2 (or &gt; n/3 with two candidates) in O(1) space → <span class="q">Q192</span>.</li>
+ <li><b>Dutch National Flag</b> (3-way partition with <code>lo, mid, hi</code>): <span class="q">Q188</span> Sort Colors.</li>
+ <li><b>Index as hash / cyclic sort</b>: for values in [1,n], put value v at index v−1; or mark seen by negating <code>a[|v|−1]</code> → <span class="q">Q089</span>, <span class="q">Q214</span>.</li>
+ <li><b>Kadane's algorithm</b>: best sum ending at i → <span class="q">Q008</span>.</li>
+ <li><b>Prefix &amp; suffix arrays</b>: answer for i needs "everything left" and "everything right" → <span class="q">Q185</span> Product Except Self, <span class="q">Q010</span> Trapping Rain Water.</li>
+ <li><b>Reverse three times</b> to rotate an array in place → <span class="q">Q060</span>.</li>
+ <li><b>Next permutation</b> algorithm (find pivot from right, swap with next larger, reverse suffix) → <span class="q">Q055</span>.</li>
+ <li><b>Bucket / counting sort</b> when the range is small → <span class="q">Q116</span> Maximum Gap (pigeonhole), <span class="q">Q186</span>.</li>
+</ul>
+</div></details>
+
+<details><summary>Intermediate</summary><div class="body">
+<ul>
+ <li><b>Sweep line</b>: turn intervals into +1/−1 events, sort, walk → rooms, skyline, painting.</li>
+ <li><b>Difference array</b>: range add in O(1), rebuild with a prefix sum at the end.</li>
+ <li><b>Coordinate compression</b>: huge values but few distinct → map to ranks (needed for BIT / segment tree).</li>
+ <li><b>Offline queries</b>: sort the queries (and events) so you can answer them with a moving pointer / DSU → <span class="q">Q204</span> Count Zero Request Servers, <span class="q">Q229</span>.</li>
+ <li><b>Contribution technique</b>: instead of "for each subarray compute X", ask "for each element, how many subarrays does it affect?" → <span class="q">Q122</span> sum of squares of distinct counts, <span class="q">Q033</span> Histogram.</li>
+ <li><b>Reverse thinking</b>: run the process backwards / from the targets (<span class="q">Q128</span> Dungeon, <span class="q">Q066</span> Pacific Atlantic, <span class="q">Q074</span> add land back in reverse time).</li>
+ <li><b>Quickselect</b>: partition like quicksort but recurse into one side → average O(n) K-th element (<span class="q">Q047</span>).</li>
+ <li><b>Binary lifting</b>: <code>up[k][v]</code> = 2^k-th ancestor; jump in O(log n) → <span class="q">Q142</span> Kth Ancestor, LCA.</li>
+ <li><b>Hash of a canonical form</b>: sorted string, count signature, normalised coordinates.</li>
+ <li><b>Rolling hash</b> (Rabin–Karp) → <span class="q">Q034</span>, <span class="q">Q110</span>.</li>
+ <li><b>Trie</b>: prefix lookups, word search II, XOR max → <span class="q">Q231</span>.</li>
+ <li><b>0-1 BFS</b>: deque for graphs with edge weights 0 or 1 (push front for 0).</li>
+ <li><b>Multi-source BFS</b>: start the queue with all sources at distance 0 → <span class="q">Q136</span>, <span class="q">Q028</span>.</li>
+</ul>
+</div></details>
+
+<details><summary>Advanced (good to recognise, even if you don't code it from memory)</summary><div class="body">
+<ul>
+ <li><b>Fenwick tree (BIT)</b> / <b>Segment tree</b>: point update + range query in O(log n). Use when the array changes <i>and</i> you query ranges.</li>
+ <li><b>Sparse table</b>: O(1) range min/max on a static array.</li>
+ <li><b>Tarjan</b>: bridges, articulation points, SCC → <span class="q">Q200</span>.</li>
+ <li><b>Hierholzer</b>: Eulerian path → <span class="q">Q107</span>.</li>
+ <li><b>Manacher</b>, <b>KMP</b>, <b>Z-function</b>, <b>suffix array</b>: string matching and palindromes in linear time.</li>
+ <li><b>Kruskal + DSU</b> / <b>Prim</b>: MST → <span class="q">Q168</span>.</li>
+ <li><b>Divide &amp; conquer / merge-sort counting</b>: count inversions, reverse pairs; <span class="q">Q100</span> Sort an Array (merge sort / heap sort / counting sort – know all three).</li>
+ <li><b>Convex-hull trick</b>, <b>SOS DP</b>, <b>Mo's algorithm</b>: rarely needed; know they exist.</li>
+ <li><b>Ordered set / TreeMap</b> for "nearest value" queries → <span class="q">Q112</span> Contains Duplicate III (buckets or TreeSet floor/ceiling).</li>
+</ul>
+</div></details>
+
+<h3>Java toolbox you should know cold</h3>
+<pre><code>Arrays.sort(a);  Arrays.fill(a, v);  Arrays.sort(a, (x,y) -&gt; Integer.compare(x[0], y[0]));
+Collections.sort(list);  Collections.reverse(list);
+Deque&lt;Integer&gt; dq = new ArrayDeque&lt;&gt;();     // stack AND queue (prefer over Stack / LinkedList)
+PriorityQueue&lt;Integer&gt; maxH = new PriorityQueue&lt;&gt;(Collections.reverseOrder());
+TreeMap&lt;K,V&gt; : floorKey, ceilingKey, firstKey, pollFirstEntry   // sorted map
+map.getOrDefault(k, 0);  map.merge(k, 1, Integer::sum);  map.computeIfAbsent(k, x -&gt; new ArrayList&lt;&gt;());
+Integer.MAX_VALUE / MIN_VALUE   // careful: -MIN_VALUE overflows; use long for sums
+Math.floorMod(a, m)   // non-negative modulo
+new ArrayList&lt;&gt;(path)  // COPY before storing a result
+s.charAt(i) - 'a'     // letter -&gt; 0..25</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<section id="walk">
+<h2>8. Worked walkthroughs: thinking, not memorising</h2>
+<p class="lead">Notice that each solution grows out of the brute force.</p>
+
+<details><summary>A. Subarray Sum Equals K <span class="q">Q042</span> – from O(n³) to O(n)</summary><div class="body">
+<ol>
+ <li><b>Brute force:</b> for each (l, r) add up → O(n³); keep a running sum → O(n²).</li>
+ <li><b>Waste:</b> for a fixed right end, we scan every left end to find sum = K.</li>
+ <li><b>Reformulate:</b> sum(l..r) = P[r+1] − P[l] = K ⇒ P[l] = P[r+1] − K. "Have I seen a prefix equal to X?" → hash map of prefix counts.</li>
+ <li><b>Why not sliding window?</b> Negative numbers: growing the window can decrease the sum, so we can't decide whom to shrink.</li>
+ <li><b>Edge:</b> subarray starting at index 0 needs prefix 0 pre-inserted (<code>cnt[0]=1</code>).</li>
+</ol>
+<p><b>Same skeleton</b> then solves <span class="q">Q021</span>, <span class="q">Q043</span>, <span class="q">Q144</span>, <span class="q">Q255</span>, <span class="q">Q172</span> (on a tree path). That is what "learning a pattern" means.</p>
+</div></details>
+
+<details><summary>B. Koko Eating Bananas <span class="q">Q011</span> – spotting "binary search on answer"</summary><div class="body">
+<ol>
+ <li><b>Question:</b> minimum speed k so all piles finish within h hours.</li>
+ <li><b>Brute force:</b> try k = 1, 2, 3 … compute hours for each → O(maxPile · n).</li>
+ <li><b>Observation:</b> if speed k works, any bigger speed also works → <b>monotone</b> → binary search on k in [1, maxPile].</li>
+ <li><b>Check:</b> <code>hours(k) = Σ ceil(p/k)</code> in O(n). Total O(n log maxPile).</li>
+ <li><b>Signal:</b> "minimum … such that …" with a cheap yes/no check.</li>
+</ol>
+<p>Identical shape: <span class="q">Q203</span>, <span class="q">Q018</span>; only the <code>feasible()</code> changes.</p>
+</div></details>
+
+<details><summary>C. Course Schedule <span class="q">Q040</span> / <span class="q">Q037</span> – spotting a hidden graph</summary><div class="body">
+<ol>
+ <li>"b must come before a" = directed edge b → a. "Can I finish all?" = "is the graph acyclic?".</li>
+ <li><b>Kahn:</b> repeatedly take courses with indegree 0; reduce neighbours' indegree. If we processed all n → acyclic; the processing order <i>is</i> the answer for Q037.</li>
+ <li><b>Complexity:</b> O(V + E).</li>
+</ol>
+<p>Same shape in <span class="q">Q117</span> Alien Dictionary (edges from the first differing char of adjacent words; the trap: <code>"abc"</code> before <code>"ab"</code> is invalid) and <span class="q">Q152</span> Min Height Trees (peel leaves layer by layer).</p>
+</div></details>
+
+<details><summary>D. Coin Change <span class="q">Q207</span> – greedy fails, DP works</summary><div class="body">
+<ol>
+ <li><b>Greedy attempt:</b> take the largest coin. Counterexample: coins {1,3,4}, amount 6 → greedy 4+1+1 = 3 coins, optimal 3+3 = 2.</li>
+ <li><b>Recursion:</b> <code>f(a) = 1 + min f(a − c)</code> over coins c ≤ a, <code>f(0)=0</code>. Exponential, but only <code>amount+1</code> distinct arguments.</li>
+ <li><b>Memoise / table:</b> <code>dp[a]</code>; O(amount · coins).</li>
+ <li><b>Edge:</b> unreachable = INF (not MAX_VALUE + 1 overflow); amount 0 → 0.</li>
+</ol>
+</div></details>
+
+<details><summary>E. Trapping Rain Water <span class="q">Q010</span> – four solutions, one problem</summary><div class="body">
+<ol>
+ <li><b>Insight:</b> water above bar i = <code>min(maxLeft, maxRight) − h[i]</code>.</li>
+ <li><b>O(n²):</b> compute both maxima by scanning each time.</li>
+ <li><b>O(n) time / O(n) space:</b> precompute prefix-max and suffix-max arrays.</li>
+ <li><b>O(n) / O(1):</b> two pointers – process the side with the smaller max, because that side's water level is already decided.</li>
+ <li><b>Alternative:</b> monotonic stack, filling "valleys" as taller bars arrive.</li>
+</ol>
+<p><b>Lesson:</b> one problem can fit several patterns. Pick the one you can write bug-free, then learn the others.</p>
+</div></details>
+
+<details><summary>F. Largest Rectangle in Histogram <span class="q">Q033</span> – monotonic stack in depth</summary><div class="body">
+<ol>
+ <li>For each bar i, the best rectangle with height h[i] extends left and right until it meets a <b>shorter</b> bar.</li>
+ <li>So we need "previous smaller" and "next smaller" for each index → monotonic stack (increasing heights).</li>
+ <li>When bar i is shorter than the stack top, the top's right boundary is i and its left boundary is the new top below it. Area = <code>h[top] × (i − newTop − 1)</code>.</li>
+ <li>Append a sentinel bar of height 0 to flush the stack.</li>
+</ol>
+<p>Related: <span class="q">Q256</span> (good subarray), maximal rectangle of 1s (histogram per row).</p>
+</div></details>
+</section>
+
+<!-- ============================================================ -->
+<section id="mymap">
+<h2>9. Your list, organised by pattern</h2>
+<p class="lead">Use this as a revision map: open a pattern, re-do those problems <b>without looking</b>, and say the signal aloud.</p>
+<div class="tablewrap"><table>
+<tr><th>Pattern</th><th>Problems (slot numbers)</th></tr>
+<tr><td>Hash map / counting</td><td><span class="q">Q004</span><span class="q">Q006</span><span class="q">Q186</span><span class="q">Q192</span><span class="q">Q072</span></td></tr>
+<tr><td>Sliding window</td><td><span class="q">Q001</span><span class="q">Q025</span><span class="q">Q057</span><span class="q">Q078</span><span class="q">Q092</span><span class="q">Q176</span><span class="q">Q190</span><span class="q">Q225</span><span class="q">Q247</span><span class="q">Q054</span><span class="q">Q110</span></td></tr>
+<tr><td>Prefix sum + map</td><td><span class="q">Q021</span><span class="q">Q029</span><span class="q">Q042</span><span class="q">Q043</span><span class="q">Q061</span><span class="q">Q144</span><span class="q">Q255</span></td></tr>
+<tr><td>Two pointers</td><td><span class="q">Q003</span><span class="q">Q022</span><span class="q">Q199</span><span class="q">Q239</span><span class="q">Q245</span><span class="q">Q251</span><span class="q">Q032</span><span class="q">Q162</span></td></tr>
+<tr><td>Binary search</td><td><span class="q">Q012</span><span class="q">Q046</span><span class="q">Q069</span><span class="q">Q075</span><span class="q">Q081</span><span class="q">Q115</span></td></tr>
+<tr><td>Binary search on answer</td><td><span class="q">Q011</span><span class="q">Q017</span><span class="q">Q018</span><span class="q">Q028</span><span class="q">Q034</span><span class="q">Q070</span><span class="q">Q074</span><span class="q">Q080</span><span class="q">Q203</span></td></tr>
+<tr><td>Monotonic stack / deque</td><td><span class="q">Q016</span><span class="q">Q020</span><span class="q">Q033</span><span class="q">Q039</span><span class="q">Q064</span><span class="q">Q197</span><span class="q">Q227</span><span class="q">Q256</span></td></tr>
+<tr><td>Stack / parentheses / parsing</td><td><span class="q">Q053</span><span class="q">Q071</span><span class="q">Q073</span><span class="q">Q088</span><span class="q">Q105</span><span class="q">Q120</span><span class="q">Q129</span><span class="q">Q130</span><span class="q">Q138</span><span class="q">Q218</span><span class="q">Q234</span></td></tr>
+<tr><td>Heap</td><td><span class="q">Q002</span><span class="q">Q044</span><span class="q">Q047</span><span class="q">Q062</span><span class="q">Q137</span><span class="q">Q169</span><span class="q">Q208</span></td></tr>
+<tr><td>Intervals</td><td><span class="q">Q024</span><span class="q">Q026</span><span class="q">Q063</span><span class="q">Q079</span><span class="q">Q121</span><span class="q">Q126</span><span class="q">Q180</span><span class="q">Q226</span><span class="q">Q240</span></td></tr>
+<tr><td>Linked list</td><td><span class="q">Q007</span><span class="q">Q056</span><span class="q">Q086</span><span class="q">Q167</span><span class="q">Q209</span><span class="q">Q230</span><span class="q">Q232</span><span class="q">Q241</span><span class="q">Q242</span></td></tr>
+<tr><td>Trees</td><td><span class="q">Q031</span><span class="q">Q041</span><span class="q">Q065</span><span class="q">Q068</span><span class="q">Q102</span><span class="q">Q153</span><span class="q">Q160</span><span class="q">Q161</span><span class="q">Q166</span><span class="q">Q172</span><span class="q">Q173</span><span class="q">Q233</span></td></tr>
+<tr><td>Graph BFS/DFS / grids</td><td><span class="q">Q015</span><span class="q">Q052</span><span class="q">Q066</span><span class="q">Q099</span><span class="q">Q109</span><span class="q">Q136</span><span class="q">Q146</span><span class="q">Q163</span><span class="q">Q164</span><span class="q">Q250</span><span class="q">Q253</span></td></tr>
+<tr><td>Topological sort</td><td><span class="q">Q037</span><span class="q">Q040</span><span class="q">Q077</span><span class="q">Q117</span><span class="q">Q152</span></td></tr>
+<tr><td>Shortest path</td><td><span class="q">Q045</span><span class="q">Q070</span><span class="q">Q080</span><span class="q">Q108</span><span class="q">Q131</span></td></tr>
+<tr><td>Union-Find / MST / bridges</td><td><span class="q">Q050</span><span class="q">Q099</span><span class="q">Q103</span><span class="q">Q168</span><span class="q">Q174</span><span class="q">Q200</span><span class="q">Q220</span><span class="q">Q222</span><span class="q">Q229</span></td></tr>
+<tr><td>Backtracking</td><td><span class="q">Q009</span><span class="q">Q051</span><span class="q">Q058</span><span class="q">Q088</span><span class="q">Q096</span><span class="q">Q097</span><span class="q">Q139</span><span class="q">Q158</span><span class="q">Q178</span><span class="q">Q213</span><span class="q">Q221</span><span class="q">Q238</span><span class="q">Q246</span></td></tr>
+<tr><td>DP – 1-D / linear</td><td><span class="q">Q008</span><span class="q">Q084</span><span class="q">Q111</span><span class="q">Q135</span><span class="q">Q141</span><span class="q">Q147</span><span class="q">Q189</span><span class="q">Q194</span><span class="q">Q212</span></td></tr>
+<tr><td>DP – grid</td><td><span class="q">Q035</span><span class="q">Q077</span><span class="q">Q128</span><span class="q">Q151</span><span class="q">Q223</span></td></tr>
+<tr><td>DP – knapsack / coins</td><td><span class="q">Q049</span><span class="q">Q148</span><span class="q">Q207</span><span class="q">Q219</span><span class="q">Q228</span></td></tr>
+<tr><td>DP – two strings / subsequence</td><td><span class="q">Q083</span><span class="q">Q114</span><span class="q">Q165</span><span class="q">Q193</span><span class="q">Q206</span><span class="q">Q224</span><span class="q">Q019</span><span class="q">Q113</span></td></tr>
+<tr><td>DP – interval / game</td><td><span class="q">Q067</span><span class="q">Q235</span><span class="q">Q237</span></td></tr>
+<tr><td>Greedy</td><td><span class="q">Q023</span><span class="q">Q038</span><span class="q">Q127</span><span class="q">Q156</span><span class="q">Q183</span><span class="q">Q211</span><span class="q">Q217</span><span class="q">Q258</span></td></tr>
+<tr><td>Bit manipulation</td><td><span class="q">Q094</span><span class="q">Q184</span><span class="q">Q215</span><span class="q">Q231</span><span class="q">Q236</span></td></tr>
+<tr><td>Math</td><td><span class="q">Q027</span><span class="q">Q036</span><span class="q">Q090</span><span class="q">Q091</span><span class="q">Q124</span><span class="q">Q179</span><span class="q">Q196</span><span class="q">Q243</span></td></tr>
+<tr><td>Design</td><td><span class="q">Q072</span><span class="q">Q076</span><span class="q">Q087</span><span class="q">Q098</span><span class="q">Q118</span><span class="q">Q125</span><span class="q">Q145</span><span class="q">Q201</span></td></tr>
+<tr><td>Matrix simulation / in-place</td><td><span class="q">Q014</span><span class="q">Q095</span><span class="q">Q159</span><span class="q">Q202</span></td></tr>
+<tr><td>Array tricks</td><td><span class="q">Q055</span><span class="q">Q059</span><span class="q">Q060</span><span class="q">Q089</span><span class="q">Q116</span><span class="q">Q185</span><span class="q">Q188</span><span class="q">Q214</span></td></tr>
+<tr><td>SQL</td><td><span class="q">Q123</span><span class="q">Q191</span><span class="q">Q195</span><span class="q">Q198</span><span class="q">Q244</span><span class="q">Q248</span><span class="q">Q249</span><span class="q">Q252</span><span class="q">Q257</span></td></tr>
+</table></div>
+<div class="tip"><b>How to use your files</b>Each <code>Q###_…java</code> has: statement → pattern recognition → edge cases → several approaches (brute → optimal) → tips → a <code>main</code> that cross-checks them. Read the <i>pattern recognition</i> and <i>brute force</i> parts first; try to code the optimal yourself; only then read the editorial's version.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="edge">
+<h2>10. Edge cases &amp; bug checklist</h2>
+<div class="tablewrap"><table>
+<tr><th>Category</th><th>Always test</th></tr>
+<tr><td>Size</td><td>n = 0, n = 1, n = 2, all equal elements</td></tr>
+<tr><td>Values</td><td>negatives, zeros, duplicates, <code>Integer.MIN_VALUE / MAX_VALUE</code>, very large sums (use <code>long</code>)</td></tr>
+<tr><td>Order</td><td>already sorted, reverse sorted, all same</td></tr>
+<tr><td>Strings</td><td>empty, single char, all same char, unicode/case if allowed, leading/trailing spaces</td></tr>
+<tr><td>Linked list / tree</td><td>null, single node, only left / only right child, skewed (recursion depth!), cycle</td></tr>
+<tr><td>Graph</td><td>disconnected, self-loop, parallel edges, cycle, isolated node, unreachable target</td></tr>
+<tr><td>Grid</td><td>1×1, 1×n, all walls, start = end, borders</td></tr>
+<tr><td>Intervals</td><td>touching endpoints, nested, identical, unsorted input</td></tr>
+<tr><td>Binary search</td><td>target smaller / larger than all, duplicates, 1–2 elements, mid overflow</td></tr>
+<tr><td>DP</td><td>base cases, INF + 1 overflow, answer cell, rolling-array overwrite order</td></tr>
+</table></div>
+
+<h3>Top 10 reasons solutions fail</h3>
+<ol>
+ <li>Off-by-one (<code>&lt;</code> vs <code>&lt;=</code>, <code>n</code> vs <code>n−1</code>, window length <code>r−l+1</code>).</li>
+ <li>Integer overflow (sum, product, <code>mid = (lo+hi)/2</code>, comparator subtraction).</li>
+ <li>Mutating while iterating; forgetting to restore state after backtracking.</li>
+ <li>Storing a reference to a mutable list instead of a copy.</li>
+ <li>Wrong visited-marking time in BFS (duplicates → TLE).</li>
+ <li>Missing the empty-prefix base case (<code>map.put(0,1)</code>).</li>
+ <li>Greedy without proof.</li>
+ <li>Not handling duplicates (skip rule) in backtracking / 3Sum.</li>
+ <li>Deep recursion → StackOverflow on 10^5-deep trees/lists; switch to iterative.</li>
+ <li>Using the wrong tool for negatives (sliding window on negative numbers).</li>
+</ol>
+
+<div class="tip"><b>Test like a pro</b>Write the brute force, generate random small inputs, compare outputs with your fast solution. Your google3months files already do this in <code>main</code> – copy that habit to every new problem. It finds bugs that hand-picked examples never will.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="plan">
+<h2>11. A practice plan to actually master it</h2>
+<div class="card">
+<h3 style="margin-top:0">The 3-pass method for each problem</h3>
+<ol>
+ <li><b>Pass 1 – struggle (20–30 min max):</b> run the 9-step framework. If stuck after 30 min, read only the <i>hint</i> (the pattern name), then try again.</li>
+ <li><b>Pass 2 – learn:</b> read the full solution, then <b>close it and re-implement from scratch</b>. Write 3 lines: <i>signal</i>, <i>pattern</i>, <i>key trick</i>.</li>
+ <li><b>Pass 3 – spaced repetition:</b> redo the problem after 1 day, 1 week, 1 month without help. If you can't, it isn't learnt.</li>
+</ol>
+</div>
+
+<h3>Suggested order (if you restart from fundamentals)</h3>
+<div class="tablewrap"><table>
+<tr><th>Week</th><th>Focus</th><th>Goal</th></tr>
+<tr><td>1</td><td>Arrays, hashing, prefix sums, two pointers</td><td>Write Two Sum, 3Sum, subarray-sum-K from memory</td></tr>
+<tr><td>2</td><td>Sliding window, binary search (all 3 forms)</td><td>Use the lower-bound template without thinking</td></tr>
+<tr><td>3</td><td>Stack, monotonic stack, heap, intervals</td><td>Explain why monotonic stack is O(n)</td></tr>
+<tr><td>4</td><td>Linked lists, trees (DFS/BFS)</td><td>Draw pointer diagrams; write reverse list &amp; tree level order</td></tr>
+<tr><td>5</td><td>Graphs: BFS/DFS, topo sort, DSU, Dijkstra</td><td>Template for each in &lt; 5 min</td></tr>
+<tr><td>6</td><td>Backtracking</td><td>Subsets, permutations, combination sum with duplicates</td></tr>
+<tr><td>7–8</td><td>DP: 1-D, grid, knapsack, two-string, LIS</td><td>Derive transitions yourself, not recall them</td></tr>
+<tr><td>9</td><td>Greedy, bits, math, design</td><td>Prove greedy; build LRU</td></tr>
+<tr><td>10+</td><td>Mixed hard problems, timed mocks</td><td>Pattern-match in &lt; 3 min</td></tr>
+</table></div>
+
+<h3>Habits that separate masters from the rest</h3>
+<ul>
+ <li><b>Verbalise the pattern</b> before coding: "this is a sliding window because …".</li>
+ <li><b>Keep a one-page "mistake log"</b> – every bug you made and the rule that prevents it.</li>
+ <li><b>Solve by category, then mix.</b> Category practice builds the pattern; mixed practice builds <i>recognition</i> (the real skill).</li>
+ <li><b>Re-solve the same problem a second way</b> (e.g. recursion → iterative, DP → greedy, heap → quickselect).</li>
+ <li><b>Study the constraints and complexity</b> of every solution, not just the code.</li>
+ <li><b>Teach it</b> – explaining a problem aloud to a rubber duck exposes gaps instantly.</li>
+ <li><b>Timebox</b> and stay consistent: 1–2 problems daily beat 12 on a weekend.</li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="quiz">
+<h2>12. Self-quiz (tap to reveal)</h2>
+<p class="lead">Read the question, answer aloud, then reveal. If you miss it, revisit that pattern.</p>
+
+<details><summary>1. “Longest subarray with sum = K, array has negatives.” Which pattern?</summary><div class="body">Prefix sum + hash map storing the <b>first</b> index of each prefix. Sliding window fails because of negatives. (<span class="q">Q021</span>, <span class="q">Q042</span>)</div></details>
+<details><summary>2. “Minimum capacity so that packages ship in D days.” Which pattern?</summary><div class="body">Binary search on the answer (range = [max weight, total weight]) with a greedy O(n) feasibility check. (<span class="q">Q203</span>)</div></details>
+<details><summary>3. n ≤ 20 and “return all …”. What is the intended approach?</summary><div class="body">Exponential: backtracking or bitmask. Output size is already exponential, so you can't do better.</div></details>
+<details><summary>4. “Next day with a warmer temperature.” Which structure?</summary><div class="body">Monotonic stack of indices with decreasing temperatures. (<span class="q">Q016</span>)</div></details>
+<details><summary>5. Why is Dijkstra wrong with negative edges?</summary><div class="body">It assumes once a node is popped its distance is final; a later negative edge could improve it. Use Bellman-Ford.</div></details>
+<details><summary>6. Number of ways vs. min cost – how does the DP transition differ?</summary><div class="body">Counting <b>sums</b> the sub-answers (<code>dp[i] += dp[j]</code>); optimisation takes <b>min / max</b> over them. Base cases differ too (0 ways vs INF).</div></details>
+<details><summary>7. In Coin Change II (combinations) which loop is outer – coins or amount? Why?</summary><div class="body">Coins outer. That fixes an order for coins, so {1,2} and {2,1} count once. Amount outer would count permutations.</div></details>
+<details><summary>8. How do you detect a cycle in a directed graph?</summary><div class="body">Kahn's algorithm (processed &lt; n ⇒ cycle) or DFS with three colours (a back-edge to an "in-stack" node).</div></details>
+<details><summary>9. How do you avoid duplicates in subsets-with-duplicates?</summary><div class="body">Sort, then skip <code>a[i]==a[i-1]</code> when <code>i &gt; start</code> at the same recursion level. (<span class="q">Q178</span>)</div></details>
+<details><summary>10. Find the K-th largest in O(n) average and O(k) space?</summary><div class="body">Quickselect (partition around a random pivot, recurse into one side). The heap gives O(n log k). (<span class="q">Q047</span>)</div></details>
+<details><summary>11. When do you use Union-Find instead of DFS?</summary><div class="body">When edges arrive over time / you need repeated "are A and B connected?" queries, or when you merge groups. (<span class="q">Q050</span>, <span class="q">Q229</span>)</div></details>
+<details><summary>12. A problem asks for “min / max of the max / min of …”. Hint?</summary><div class="body">Binary search on the answer or Dijkstra with max instead of sum. (<span class="q">Q080</span>, <span class="q">Q018</span>)</div></details>
+<details><summary>13. Why does Russian Doll sort heights in <b>descending</b> order for equal widths?</summary><div class="body">So two envelopes with the same width can't both appear in a strictly increasing height subsequence. (<span class="q">Q019</span>)</div></details>
+<details><summary>14. What makes 0/1 knapsack in 1-D iterate capacity backwards?</summary><div class="body">So each item is used at most once: dp[s − x] still refers to the state <i>before</i> this item was considered.</div></details>
+<details><summary>15. Reverse-thinking examples?</summary><div class="body">Dungeon Game (DP from the goal), Pacific Atlantic (flow from oceans inward), Last Day to Cross (add land back in reverse), Burst Balloons (think of the <i>last</i> balloon). (<span class="q">Q128</span> <span class="q">Q066</span> <span class="q">Q074</span> <span class="q">Q237</span>)</div></details>
+
+<div class="good"><b>The finish line</b>You don't need to know every problem. You need ~20 patterns, a framework for choosing between them, and the habit of testing against brute force. You already have 248 worked editorials – use them as your pattern library, and keep going.</div>
+</section>
+
+</main>
+
+<footer>Built from the google3months folder · tap a pattern, open its examples, re-solve without looking.</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle');
+  function paint(){var d=document.documentElement.getAttribute('data-theme')==='dark';btn.textContent=d?'☀️ Light':'🌙 Dark';}
+  paint();
+  btn.addEventListener('click',function(){
+    var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',n);
+    try{localStorage.setItem('dsa-theme',n)}catch(e){}
+    paint();
+  });
+  // filter signals table
+  var box = document.getElementById('sig-search');
+  var rows = document.querySelectorAll('#sig-table tr');
+  if (box) box.addEventListener('input', function(){
+    var t = box.value.toLowerCase().trim();
+    for (var i = 1; i < rows.length; i++) {
+      rows[i].style.display = (!t || rows[i].textContent.toLowerCase().indexOf(t) > -1) ? '' : 'none';
+    }
+  });
+  // remember unstick checklist (best effort)
+  try {
+    var cbs = document.querySelectorAll('.chk input[type=checkbox]');
+    var saved = JSON.parse(localStorage.getItem('dsa-chk') || '[]');
+    cbs.forEach(function(cb, i){
+      cb.checked = !!saved[i];
+      cb.addEventListener('change', function(){
+        var s = []; cbs.forEach(function(c){ s.push(c.checked); });
+        try { localStorage.setItem('dsa-chk', JSON.stringify(s)); } catch(e) {}
+      });
+    });
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>

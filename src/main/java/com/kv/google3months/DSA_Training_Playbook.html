@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA 12-Day Sprint</title>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('dsa-theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f0e8; --card:#faf8f2; --ink:#2c3235; --muted:#667074; --line:#dcd7c9;
+  --accent:#3b7f7a; --accent-soft:#dfece8; --on-accent:#ffffff;
+  --good:#3f7d53; --good-soft:#e1eedd;
+  --warn:#9a6a2c; --warn-soft:#f5ead2;
+  --bad:#a4493f; --bad-soft:#f4e0da;
+  --code-bg:#ece8dc; --code-ink:#2c3235;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1b2024; --card:#232a30; --ink:#d9dfe2; --muted:#98a4aa; --line:#323b42;
+  --accent:#7cc3ba; --accent-soft:#25383a; --on-accent:#14201f;
+  --good:#9bd0a5; --good-soft:#243529;
+  --warn:#e0be82; --warn-soft:#3a3223;
+  --bad:#e5a095; --bad-soft:#3a2926;
+  --code-bg:#1a1f23; --code-ink:#d3dade;
+}
+body,.card,details,pre,.tablewrap,nav.top,nav.top a,.search{transition:background-color .25s,color .25s,border-color .25s}
+#theme-toggle{flex:none;position:sticky;right:0;margin-left:6px;border:1px solid var(--line);background:var(--accent);color:var(--on-accent);
+  border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;cursor:pointer}
+nav.top{display:flex;align-items:center}
+nav.top a{flex:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+header.hero{padding:28px 16px 18px;max-width:860px;margin:0 auto}
+header.hero h1{font-size:1.9rem;line-height:1.2;margin:0 0 8px}
+header.hero p{color:var(--muted);margin:0}
+nav.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:8px 12px}
+nav.top a{display:inline-block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:6px 12px;margin-right:6px;font-size:.85rem}
+nav.top a:active{background:var(--accent-soft)}
+main{max-width:860px;margin:0 auto;padding:0 16px 80px}
+section{margin-top:34px}
+h2{font-size:1.45rem;margin:0 0 6px;padding-top:6px;border-top:3px solid var(--accent)}
+h3{font-size:1.15rem;margin:22px 0 6px}
+h4{font-size:1rem;margin:16px 0 4px;color:var(--accent)}
+p{margin:8px 0}
+.lead{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.tip,.warn,.good,.bad{border-radius:12px;padding:10px 14px;margin:12px 0;border-left:5px solid}
+.tip{background:var(--accent-soft);border-color:var(--accent)}
+.warn{background:var(--warn-soft);border-color:var(--warn)}
+.good{background:var(--good-soft);border-color:var(--good)}
+.bad{background:var(--bad-soft);border-color:var(--bad)}
+.tip b:first-child,.warn b:first-child,.good b:first-child,.bad b:first-child{display:block;margin-bottom:2px}
+pre{background:var(--code-bg);color:var(--code-ink);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;
+  font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font:0.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code-bg);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0;font-size:inherit}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent-soft);position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0}
+details>summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;gap:8px;align-items:flex-start}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";color:var(--accent);flex:none;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+details>.body{padding:0 14px 14px}
+.tag{display:inline-block;font-size:.72rem;border-radius:999px;padding:1px 8px;margin:0 4px 2px 0;background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap}
+.tag.g{background:var(--good-soft);color:var(--good)}
+.q{display:inline-block;font:600 .78rem ui-monospace,Menlo,monospace;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin:1px 2px;white-space:nowrap}
+.search{width:100%;padding:10px 12px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:8px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 52px;position:relative;margin:10px 0}
+.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);
+  display:flex;align-items:center;justify-content:center;font-weight:700}
+.chk li{list-style:none;margin-left:-22px}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.chk input{margin-top:6px;transform:scale(1.25)}
+.plain{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0 12px}
+.plain .row{margin:6px 0}
+.plain .k{display:inline-block;min-width:92px;font-weight:700;color:var(--accent)}
+.trace{border-left:4px solid var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.legend span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.82rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px}
+
+body{padding-bottom:92px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.85rem;cursor:pointer}
+.filters button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.stage{margin:18px 0 6px}
+.stage h3{margin:0}
+.stage .goal{color:var(--muted);font-size:.9rem;margin:2px 0 6px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0;display:flex}
+.bar i{display:block;height:100%}
+.bar .m{background:var(--good)} .bar .w{background:var(--accent)} .bar .d{background:var(--bad)} .bar .h{background:var(--warn)}
+.prob{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;transition:background-color .2s,border-color .2s}
+.prob.s-wait{background:var(--accent-soft);border-left-color:var(--accent)}
+.prob.s-help{background:var(--warn-soft);border-left-color:var(--warn)}
+.prob.s-due{background:var(--bad-soft);border-left-color:var(--bad)}
+.prob.s-done{background:var(--good-soft);border-left-color:var(--good)}
+.prob.s-done .t{text-decoration:line-through;text-decoration-color:var(--good);text-decoration-thickness:2px}
+.prob.flash{animation:flash .6s}
+@keyframes flash{0%{transform:scale(1)}40%{transform:scale(1.015)}100%{transform:scale(1)}}
+.prob .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.prob .t{font-weight:600;flex:1 1 200px}
+.prob .f{font:12px ui-monospace,Menlo,monospace;color:var(--muted);word-break:break-all;margin:4px 0}
+.prob .hist{font-size:.78rem;color:var(--muted);margin:2px 0}
+.prob .act{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin-top:6px}
+.prob .act button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.85rem;cursor:pointer;text-align:left;line-height:1.25;flex:1 1 140px}
+.prob .act button small{display:block;font-size:.72rem;color:var(--muted);font-weight:400;margin-top:2px}
+.prob .act button.ok{border-color:var(--good)} .prob .act button.ok b{color:var(--good)}
+.prob .act button.no{border-color:var(--warn)} .prob .act button.no b{color:var(--warn)}
+.prob .act a{font-size:.85rem;align-self:center;padding:0 6px}
+.st{font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.st.new{background:var(--code-bg);color:var(--muted)}
+.st.due{background:var(--bad);color:var(--on-accent)}
+.st.wait{background:var(--accent);color:var(--on-accent)}
+.st.help{background:var(--warn);color:var(--on-accent)}
+.st.done{background:var(--good);color:var(--on-accent)}
+.lv{font-size:.72rem;font-weight:700}
+.lv.Easy{color:var(--good)} .lv.Medium{color:var(--warn)} .lv.Hard{color:var(--bad)}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.statgrid b{display:block;font-size:1.4rem}
+.statgrid span{font-size:.75rem;color:var(--muted)}
+.own{margin-left:auto;font-weight:400;font-size:.8rem;display:flex;gap:4px;align-items:center}
+.legend2{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:.88rem;margin-top:8px}
+.legend2 .sw{width:26px;height:18px;border-radius:5px;border:1px solid var(--line);border-left-width:6px}
+.sw.s-new{background:var(--card)} .sw.s-wait{background:var(--accent-soft);border-left-color:var(--accent)}
+.sw.s-help{background:var(--warn-soft);border-left-color:var(--warn)} .sw.s-due{background:var(--bad-soft);border-left-color:var(--bad)}
+.sw.s-done{background:var(--good-soft);border-left-color:var(--good)}
+#statusbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);
+  box-shadow:0 -4px 14px rgba(0,0,0,.08);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+#statusbar .in{max-width:860px;margin:0 auto}
+#statusbar .row1{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:.85rem}
+#statusbar .row1 b{color:var(--accent)}
+#statusbar .bar{height:10px;margin:6px 0 4px}
+#statusbar .row2{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.75rem;color:var(--muted)}
+#statusbar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
+#statusbar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:.78rem;cursor:pointer}
+#statusbar button[disabled]{opacity:.4;cursor:default}
+#statusbar a{text-decoration:none;color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>DSA 12-Day Sprint</h1>
+  <p>The <b>DSA Mastery Guide</b> is your reference book. This page is your <b>12-day sprint</b>: exactly which problems to do each day, a full-day timetable, how to practise so it sticks, and a tracker that tells you what to revise today.</p>
+</header>
+
+<nav class="top" id="nav">
+  <a href="#verdict">Review</a>
+  <a href="#why">Why it feels shaky</a>
+  <a href="#rules">5 rules</a>
+  <a href="#bar">Mastery bar</a>
+  <a href="#loop">Daily timetable</a>
+  <a href="#ladder">Hint ladder</a>
+  <a href="#cards">Pattern cards</a>
+  <a href="#weeks">12-day plan</a>
+  <a href="#tracker">Tracker</a>
+  <a href="#drill">Template drill</a>
+  <a href="#mock">Mocks</a>
+  <a href="#faq">FAQ</a>
+  <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme">🌙 Dark</button>
+</nav>
+
+<main>
+
+<section id="verdict">
+<h2>1. Honest review of the Mastery Guide</h2>
+<p class="lead">Short answer: <b>it is good material, but material alone is not the best way to master DSA.</b> You already have more content than you need. What's missing is a <i>training system</i>.</p>
+
+<div class="tablewrap"><table>
+<tr><th>What the guide does well</th><th>What it cannot do on its own</th></tr>
+<tr><td>Maps signals → patterns, with templates and your own files as examples</td><td>It is ~140 KB of reading. Reading creates a feeling of understanding that disappears in an interview.</td></tr>
+<tr><td>Explains the “why” with traces and pictures</td><td>No forced recall: nothing makes you produce a solution from a blank page.</td></tr>
+<tr><td>Covers almost every interview pattern</td><td>No priority. 258 problems feel equally important, so nothing feels “done”.</td></tr>
+<tr><td>Has edge-case and bug checklists</td><td>No revision schedule, so solved problems fade within 2–3 weeks.</td></tr>
+<tr><td>Has a practice-plan section</td><td>No finish line: you can't tell when a topic is mastered, so confidence never arrives.</td></tr>
+</table></div>
+
+<div class="card">
+<b>Content gaps I found (topics interviews expect that your 258-problem list barely covers)</b>
+<ul>
+ <li><b>Trie</b> (prefix tree) – only mentioned, never practised.</li>
+ <li><b>Two heaps / running median</b>, <b>Fenwick / segment tree</b>, <b>KMP</b> – named, not trained.</li>
+ <li><b>Classic LIS (LC 300)</b>, <b>Climbing Stairs</b>, <b>Reverse Linked List</b>, <b>Valid Parentheses</b>, <b>Clone Graph</b> – the warm-up “anchor” problems that make later ones easy are not in your list.</li>
+ <li><b>Recursion complexity</b> (how to count calls, why memo changes O(2ⁿ) to O(n²)) – assumed, not taught.</li>
+</ul>
+<p>The tracker below adds these as <span class="tag">external</span> problems.</p>
+</div>
+
+<div class="good"><b>Verdict</b>Keep the guide as your <i>lookup book</i>. Use this playbook to train: ~100 must-do problems in 12 days, revised on a schedule, with clear pass/fail criteria. That converts “I have read it” into “I can do it”.</div>
+</section>
+
+<section id="why">
+<h2>2. Why you feel less confident after more content</h2>
+<p>This is normal, and it has a name: the <b>illusion of competence</b>. When you read a solution, your brain recognises each step (“yes, that makes sense”). Recognition feels like knowing. But in an interview you need <b>recall</b>: producing the idea from nothing. Those are different skills, and only practising recall builds the second one.</p>
+<div class="tablewrap"><table>
+<tr><th>Feels productive, works poorly</th><th>Feels harder, works well</th></tr>
+<tr><td>Reading editorials and guides</td><td>Solving from a blank page, then comparing</td></tr>
+<tr><td>Solving 5 new problems a day</td><td>Solving 2 new + re-solving 2 old ones from memory</td></tr>
+<tr><td>Doing all sliding-window problems in a row</td><td>Mixing topics, so you must first <i>recognise</i> the pattern</td></tr>
+<tr><td>Looking at the answer after 5 minutes</td><td>Struggling 20 minutes with a hint ladder</td></tr>
+<tr><td>Counting problems solved</td><td>Counting problems you can re-solve after a month</td></tr>
+</table></div>
+<div class="tip"><b>What confidence actually is</b>Confidence is not “I have seen a lot”. It is “I have evidence I can do it”. The tracker gives you that evidence: every problem you re-solve cold after 3 weeks is proof.</div>
+</section>
+
+<section id="rules">
+<h2>3. The 5 rules of effective practice</h2>
+<ol class="steps">
+ <li><b>Recall, don't re-read.</b> Close everything and write the solution from a blank file. If you can't, you didn't know it – good, now you know what to study.</li>
+ <li><b>Space it out.</b> Re-solve each problem <b>1 day, 3 days and 7 days</b> after the previous success (short gaps because the sprint is short). Each successful recall makes memory last much longer. The tracker schedules this for you.</li>
+ <li><b>Mix topics (interleave)</b> once a pattern is learnt. The real skill is recognising <i>which</i> pattern; blocked practice hides that step.</li>
+ <li><b>Stay at the edge.</b> Problems you solve instantly teach nothing; problems you can't even start teach little. Aim for “I struggled, then got it with one hint”.</li>
+ <li><b>Write the lesson down.</b> After every problem, one line: <i>signal → pattern → key trick → my mistake</i>. That line is what you review, not the code.</li>
+</ol>
+</section>
+
+<section id="bar">
+<h2>4. What “mastered” means (your finish line)</h2>
+<p class="lead">Without a finish line you never feel done. Use these measurable checks.</p>
+<div class="tablewrap"><table>
+<tr><th>Level</th><th>You can…</th><th>Check</th></tr>
+<tr><td><b>Problem mastered</b></td><td>re-solve it cold, bug-free, ≤ 20 min (Medium), 7 days after you last saw it</td><td>Tracker shows ★ Mastered</td></tr>
+<tr><td><b>Pattern mastered</b></td><td>write its template from memory in ≤ 5 min, explain why it works, and solve an <i>unseen</i> Medium of that pattern in ≤ 30 min</td><td>Template drill + 1 new problem</td></tr>
+<tr><td><b>Interview ready</b></td><td>name the right pattern for 8 of 10 random unseen Mediums within 3 minutes, and fully solve 2 Mediums in 45 min while talking</td><td>Weekly mock (section 11)</td></tr>
+</table></div>
+</section>
+
+<section id="loop">
+<h2>5. The sprint day (about 9 focused hours)</h2>
+<p class="lead">Same shape every day. Protect the morning revision block: it is what turns 12 days of work into knowledge you still have in the interview.</p>
+<div class="tablewrap"><table>
+<tr><th>Time</th><th>Block</th><th>What exactly</th></tr>
+<tr><td>08:30 – 10:00</td><td><b>Revision</b> (90 min)</td><td>Tracker → “Due today”. Quick-recall each one (below). Fully re-code only the ones you fail and every Hard.</td></tr>
+<tr><td>10:00 – 10:15</td><td><b>Template drill</b></td><td>Write today's 1–2 templates (listed per day in section 8) from memory, check, tick “owned” after 3 clean days.</td></tr>
+<tr><td>10:15 – 10:30</td><td><b>Read the pattern</b></td><td>The matching section of the Mastery Guide, only for today's topics. 15 minutes, no more.</td></tr>
+<tr><td>10:30 – 13:15</td><td><b>New block 1</b></td><td>4–5 problems from today's list with the solve loop below. Easy ≈ 15 min, Medium ≈ 35 min, Hard ≈ 50 min including study.</td></tr>
+<tr><td>13:15 – 14:15</td><td>Lunch + walk</td><td>Away from the screen. Rest is when memory consolidates.</td></tr>
+<tr><td>14:15 – 17:15</td><td><b>New block 2</b></td><td>The rest of today's list.</td></tr>
+<tr><td>17:15 – 17:45</td><td><b>Cards</b></td><td>One line per problem on its pattern card, mistake-log lines, mark the tracker.</td></tr>
+<tr><td>19:00 – 20:00</td><td><b>Evening</b></td><td>Days 1–3: re-solve today's hardest problem from blank. From day 4: one unseen Medium mock (35 min, talk aloud) + 10-title recognition drill.</td></tr>
+<tr><td>Night</td><td>Sleep 7–8 h</td><td>Non-negotiable. Cutting sleep erases the day's learning.</td></tr>
+</table></div>
+
+<h3>Quick recall (for revision, 3–5 min per problem)</h3>
+<ol>
+ <li>Read only the title and the examples.</li>
+ <li>Say aloud in 60 seconds: pattern, approach, complexity, the one tricky detail.</li>
+ <li>Write only the core loop / recurrence in code (2–3 min).</li>
+ <li>Open the file and compare. All correct → <b>✔ Solved cold</b>. Anything missing → <b>↺ Needed help</b> and fully re-code it now.</li>
+</ol>
+
+<h3>The solve loop for a new problem</h3>
+<ol class="steps">
+ <li><b>Read &amp; restate (3 min).</b> Inputs, outputs, constraints → target complexity.</li>
+ <li><b>Name the pattern (1 min).</b> Write your guess down before coding.</li>
+ <li><b>Brute force first (3 min).</b> Say it and its complexity. Find the repeated work.</li>
+ <li><b>Attempt (15 min max for Medium).</b> Climb the hint ladder when stuck for 5 min with no new idea. In a sprint, don't wait longer.</li>
+ <li><b>Study.</b> Open the file in <code>roadmaptracker/</code>: recognition + optimal approach.</li>
+ <li><b>Close it and rebuild from blank.</b> Never mark a problem done because you understood the editorial.</li>
+ <li><b>Test</b> with 2 edge cases.</li>
+ <li><b>Mark it</b> in the tracker: ✔ only with no hint at all; otherwise ↺.</li>
+</ol>
+</section>
+
+<section id="ladder">
+<h2>6. The hint ladder (how to get unstuck without killing the learning)</h2>
+<p class="lead">Only climb one rung at a time, then try again for 5 more minutes.</p>
+<ol class="steps">
+ <li><b>Constraints hint:</b> re-read the constraints and section 3 of the guide. What complexity is needed?</li>
+ <li><b>Pattern hint:</b> check the day's folder name (e.g. <code>d03_binarysearch_stack/</code>) or the signals table. Only the pattern name.</li>
+ <li><b>Key-idea hint:</b> read only “STEP 1: RECOGNISE THE PATTERN” in the file.</li>
+ <li><b>Approach hint:</b> read the optimal approach's description, not the code.</li>
+ <li><b>Full solution:</b> read the code, then close it and rebuild from blank. Mark “Needed help”.</li>
+</ol>
+<div class="warn"><b>Two limits</b>In the sprint, never go more than ~5 minutes without a new idea before climbing a rung, and never jump to rung 5 directly. Both waste time.</div>
+</section>
+
+<section id="cards">
+<h2>7. Pattern cards: what you actually review</h2>
+<p>Keep one note (paper, Notes app, or a file) per pattern. After each problem, add one line. Before an interview, read only these cards.</p>
+<pre><code>PATTERN: Sliding window (variable size)
+SIGNALS : contiguous subarray/substring, "longest/shortest", "at most K", all values &gt;= 0
+TEMPLATE: for r: add(a[r]); while(!valid) remove(a[l++]); best = max(best, r-l+1)
+WHY O(n): each index enters once and leaves once
+TRAPS   : negatives break it -&gt; prefix sum + map; "exactly K" = atMost(K) - atMost(K-1)
+PROBLEMS:
+  LC 3    longest no-repeat       -&gt; map char -&gt; last index, jump l
+  LC 424  char replacement        -&gt; valid iff len - maxFreq &lt;= k   (I forgot maxFreq needn't shrink)
+  LC 76   min window              -&gt; shrink while valid; track 'formed' count</code></pre>
+<p><b>Mistake log</b> (separate list, one line each): <i>“LC 33 – used &lt; instead of &lt;= when checking the sorted half → infinite loop.”</i> Re-read it every Sunday. Your mistakes repeat; this list stops them.</p>
+</section>
+
+<section id="weeks">
+<h2>8. The 12-day sprint plan</h2>
+<p class="lead">About 100 must-do problems (≈ 8–10 a day; the Easy ones are quick). Stretch problems only if you finish early. Days 13–14 of your break are buffer: catch-up, rest, and a final mock.</p>
+<div class="tablewrap"><table>
+<tr><th>Day</th><th>Learn</th><th>Templates to drill</th><th>Done when you can…</th></tr>
+<tr><td>1</td><td>Arrays &amp; hashing, prefix sums, two pointers</td><td>Prefix sum + map</td><td>Explain why <code>seen.put(0,1)</code>; write 3Sum with duplicate skipping</td></tr>
+<tr><td>2</td><td>Sliding window, binary search</td><td>Sliding window, lower bound</td><td>Say when a window fails (negatives); lower bound with no off-by-one</td></tr>
+<tr><td>3</td><td>Binary search on the answer, stacks, monotonic stack</td><td>BS on answer, monotonic stack</td><td>Write <code>feasible()</code> for an unseen “minimum capacity” problem</td></tr>
+<tr><td>4</td><td>Heap, intervals, first linked-list basics</td><td>Top-K heap, two heaps, reverse list</td><td>Top-K and merge intervals in under 10 min each</td></tr>
+<tr><td>5</td><td>Linked list, tree basics</td><td>Tree DFS returning info up</td><td>Find middle / reverse / reconnect without drawing errors; level order</td></tr>
+<tr><td>6</td><td>Trees, BST, trie</td><td>Trie</td><td>LCA, validate BST, max path sum from memory</td></tr>
+<tr><td>7</td><td>Graphs: BFS / DFS / grids, topological sort</td><td>BFS on grid, Kahn</td><td>Multi-source BFS; detect a cycle with Kahn</td></tr>
+<tr><td>8</td><td>Union-find, Dijkstra, backtracking intro</td><td>Union-Find, Dijkstra</td><td>Both templates in 10 min total; subsets with duplicates</td></tr>
+<tr><td>9</td><td>Backtracking, DP introduction</td><td>Backtracking, memo DP</td><td>Convert a plain recursion to memo in 5 min</td></tr>
+<tr><td>10</td><td>DP: 1-D, grid, knapsack</td><td>0/1 knapsack</td><td>Explain coin change I vs II loop order</td></tr>
+<tr><td>11</td><td>DP on strings, LIS, design</td><td>LCS, LIS, LRU</td><td>Fill an LCS table by hand; LRU from scratch in 20 min</td></tr>
+<tr><td>12</td><td>Greedy, bits, math, matrix + final mock</td><td>Re-drill any template not yet “owned”</td><td>Pass the “interview ready” bar in section 4</td></tr>
+</table></div>
+<div class="warn"><b>If you fall behind</b>Never skip the morning revision to catch up. Move the day's last 2–3 problems to stretch instead. Revising 80 problems beats seeing 110 once.</div>
+<div class="tip"><b>After the sprint</b>Back at work: 45 minutes a day. 20 min “Due today” revision + 1 new unseen problem (mixed topics). Then add the stretch problems, two a day. Problems from days 1–5 reach ★ Mastered within the sprint; the rest finish in your first week back.</div>
+</section>
+
+<section id="tracker">
+<h2>9. Roadmap tracker (with spaced revision)</h2>
+<p class="lead">Grouped by sprint day. <b>Core</b> = must do in the sprint (about 100). <b>Stretch</b> = only if you finish the day early, otherwise after the sprint. <b>External</b> = classic problems missing from your list. Progress is saved in this browser on this device.</p>
+
+<div class="card" id="stats"></div>
+
+<div class="card">
+<b>What the two buttons mean</b>
+<ul>
+ <li><b>✔ Solved cold</b> = you solved it <b>from a blank file, without any hint</b>: no peeking at the file, the editorial or the guide. The problem moves one step forward: next review after <b>1 day</b>, then <b>3 days</b>, then <b>7 days</b>; one more cold solve after that makes it <b>★ Mastered</b>.</li>
+ <li><b>↺ Needed help</b> = you used <b>any</b> help: a hint-ladder step, the solution, or you couldn't finish. The problem goes back to step 1 and comes back <b>tomorrow</b>. This is not failure – it's exactly how the system finds your weak spots.</li>
+ <li>Each button's small grey line tells you what will happen if you tap it. Tapped the wrong one? Use <b>↶ Undo</b> in the bar at the bottom.</li>
+ <li>When in doubt, tap ↺. Marking a shaky solve as ✔ only hides a weak spot until the interview.</li>
+</ul>
+<b>What the colours mean</b>
+<div class="legend2">
+ <span class="sw s-new"></span><span><b>Not started</b> – plain card</span>
+ <span class="sw s-wait"></span><span><b>Solved, in revision</b> – waiting for its next review date</span>
+ <span class="sw s-help"></span><span><b>Needs redo</b> – you needed help; it comes back tomorrow</span>
+ <span class="sw s-due"></span><span><b>Due today</b> – re-solve it in this morning's revision block</span>
+ <span class="sw s-done"></span><span><b>★ Mastered</b> – solved cold 4 times across 11+ days</span>
+</div>
+<ul>
+ <li>The file name points to <code>src/main/java/com/kv/roadmaptracker/</code>, which holds every problem below in this exact order (one subfolder per day, e.g. <code>d01_arr_hashmap/C01_LC0001_TwoSum.java</code>; the cards below show the study order). “Open” searches the problem on LeetCode.</li>
+ <li>The bar fixed at the bottom of the screen shows today's sprint day and your overall progress. Day 1 starts the first time you tap a button.</li>
+</ul>
+</div>
+
+<div class="filters" id="filters">
+  <button data-f="all" class="on">All</button>
+  <button data-f="due">Due today</button>
+  <button data-f="new">Not started</button>
+  <button data-f="solved">Started</button>
+  <button data-f="core">Core only</button>
+  <button data-f="mastered">Mastered</button>
+</div>
+<div id="roadmap"></div>
+<div class="card">
+  <b>Backup</b> – progress lives in this browser only. Copy it before clearing data or switching devices.
+  <div class="filters" style="margin-top:8px"><button id="exp">Copy backup</button><button id="imp">Restore backup</button><button id="rst">Reset all</button></div>
+</div>
+</section>
+
+<section id="drill">
+<h2>10. Template drill</h2>
+<p class="lead">Section 8 lists which templates to drill on which day. Write it from memory in a blank file, then open the card to check. A template is “owned” when you write it correctly 3 days in a row. Fenwick tree and KMP are optional for the sprint.</p>
+<details><summary>1. Lower bound (binary search) <span class="tag">≤ 3 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="1"> owned</label></summary><div class="body"><pre><code>int lo = 0, hi = n;                     // first index with a[i] &gt;= target
+while (lo &lt; hi) {
+    int mid = lo + (hi - lo) / 2;
+    if (a[mid] &gt;= target) hi = mid; else lo = mid + 1;
+}
+return lo;                               // n if every element &lt; target</code></pre></div></details>
+<details><summary>2. Binary search on the answer <span class="tag">≤ 4 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="2"> owned</label></summary><div class="body"><pre><code>long lo = minPossible, hi = maxPossible;  // feasible(x) is false...false,true...true
+while (lo &lt; hi) {
+    long mid = lo + (hi - lo) / 2;
+    if (feasible(mid)) hi = mid; else lo = mid + 1;
+}
+return lo;                               // smallest feasible value</code></pre></div></details>
+<details><summary>3. Sliding window (longest valid) <span class="tag">≤ 4 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="3"> owned</label></summary><div class="body"><pre><code>Map&lt;Character,Integer&gt; cnt = new HashMap&lt;&gt;();
+int l = 0, best = 0;
+for (int r = 0; r &lt; s.length(); r++) {
+    cnt.merge(s.charAt(r), 1, Integer::sum);
+    while (/* window invalid */ cnt.get(s.charAt(r)) &gt; 1) {
+        cnt.merge(s.charAt(l), -1, Integer::sum); l++;
+    }
+    best = Math.max(best, r - l + 1);
+}</code></pre></div></details>
+<details><summary>4. Prefix sum + hash map (count sum == k) <span class="tag">≤ 3 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="4"> owned</label></summary><div class="body"><pre><code>Map&lt;Integer,Integer&gt; seen = new HashMap&lt;&gt;();
+seen.put(0, 1);                          // empty prefix
+int sum = 0, count = 0;
+for (int x : a) {
+    sum += x;
+    count += seen.getOrDefault(sum - k, 0);
+    seen.merge(sum, 1, Integer::sum);
+}</code></pre></div></details>
+<details><summary>5. Monotonic stack (next greater) <span class="tag">≤ 4 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="5"> owned</label></summary><div class="body"><pre><code>int[] ans = new int[n]; Arrays.fill(ans, -1);
+Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;();  // indices, values decreasing
+for (int i = 0; i &lt; n; i++) {
+    while (!st.isEmpty() &amp;&amp; a[st.peek()] &lt; a[i]) ans[st.pop()] = a[i];
+    st.push(i);
+}</code></pre></div></details>
+<details><summary>6. Top-K with a min-heap <span class="tag">≤ 3 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="6"> owned</label></summary><div class="body"><pre><code>PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();   // min-heap
+for (int x : a) {
+    pq.offer(x);
+    if (pq.size() &gt; k) pq.poll();        // drop the smallest
+}
+return pq.peek();                        // k-th largest</code></pre></div></details>
+<details><summary>7. Reverse a linked list <span class="tag">≤ 2 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="7"> owned</label></summary><div class="body"><pre><code>ListNode prev = null, cur = head;
+while (cur != null) {
+    ListNode next = cur.next;            // save before rewiring
+    cur.next = prev;
+    prev = cur; cur = next;
+}
+return prev;</code></pre></div></details>
+<details><summary>8. Tree DFS that returns info up <span class="tag">≤ 4 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="8"> owned</label></summary><div class="body"><pre><code>int best = Integer.MIN_VALUE;
+int gain(TreeNode n) {                   // max path sum shape
+    if (n == null) return 0;
+    int L = Math.max(0, gain(n.left)), R = Math.max(0, gain(n.right));
+    best = Math.max(best, n.val + L + R);   // answer through n
+    return n.val + Math.max(L, R);          // what the parent can use
+}</code></pre></div></details>
+<details><summary>9. BFS on a grid (multi-source) <span class="tag">≤ 5 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="9"> owned</label></summary><div class="body"><pre><code>int[][] dirs = {{1,0},{-1,0},{0,1},{0,-1}};
+Deque&lt;int[]&gt; q = new ArrayDeque&lt;&gt;();
+// add every source cell to q and mark it visited
+int steps = 0;
+while (!q.isEmpty()) {
+    for (int sz = q.size(); sz &gt; 0; sz--) {
+        int[] c = q.poll();
+        for (int[] d : dirs) {
+            int r = c[0] + d[0], col = c[1] + d[1];
+            if (r &lt; 0 || col &lt; 0 || r &gt;= R || col &gt;= C || seen[r][col] || g[r][col] == WALL) continue;
+            seen[r][col] = true;             // mark when ENQUEUED
+            q.offer(new int[]{r, col});
+        }
+    }
+    steps++;
+}</code></pre></div></details>
+<details><summary>10. Topological sort (Kahn) <span class="tag">≤ 5 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="10"> owned</label></summary><div class="body"><pre><code>int[] indeg = new int[n];
+for (int[] e : edges) { g[e[0]].add(e[1]); indeg[e[1]]++; }
+Deque&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+for (int i = 0; i &lt; n; i++) if (indeg[i] == 0) q.offer(i);
+List&lt;Integer&gt; order = new ArrayList&lt;&gt;();
+while (!q.isEmpty()) {
+    int u = q.poll(); order.add(u);
+    for (int v : g[u]) if (--indeg[v] == 0) q.offer(v);
+}
+boolean hasCycle = order.size() &lt; n;</code></pre></div></details>
+<details><summary>11. Union-Find <span class="tag">≤ 4 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="11"> owned</label></summary><div class="body"><pre><code>int[] parent = new int[n], size = new int[n];   // init parent[i]=i, size[i]=1
+int find(int x) { return parent[x] == x ? x : (parent[x] = find(parent[x])); }
+boolean union(int a, int b) {
+    a = find(a); b = find(b);
+    if (a == b) return false;
+    if (size[a] &lt; size[b]) { int t = a; a = b; b = t; }
+    parent[b] = a; size[a] += size[b];
+    return true;
+}</code></pre></div></details>
+<details><summary>12. Dijkstra <span class="tag">≤ 6 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="12"> owned</label></summary><div class="body"><pre><code>long[] dist = new long[n]; Arrays.fill(dist, Long.MAX_VALUE); dist[src] = 0;
+PriorityQueue&lt;long[]&gt; pq = new PriorityQueue&lt;&gt;((x, y) -&gt; Long.compare(x[0], y[0]));
+pq.offer(new long[]{0, src});
+while (!pq.isEmpty()) {
+    long[] t = pq.poll(); int u = (int) t[1];
+    if (t[0] &gt; dist[u]) continue;        // stale entry
+    for (int[] e : adj[u]) {             // e = {v, w}
+        long nd = dist[u] + e[1];
+        if (nd &lt; dist[e[0]]) { dist[e[0]] = nd; pq.offer(new long[]{nd, e[0]}); }
+    }
+}</code></pre></div></details>
+<details><summary>13. Backtracking (subsets with duplicates) <span class="tag">≤ 4 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="13"> owned</label></summary><div class="body"><pre><code>Arrays.sort(a);
+void dfs(int start, List&lt;Integer&gt; path) {
+    res.add(new ArrayList&lt;&gt;(path));      // copy!
+    for (int i = start; i &lt; a.length; i++) {
+        if (i &gt; start &amp;&amp; a[i] == a[i - 1]) continue;   // skip duplicates at this level
+        path.add(a[i]);
+        dfs(i + 1, path);
+        path.remove(path.size() - 1);
+    }
+}</code></pre></div></details>
+<details><summary>14. Memoised DP (top-down) <span class="tag">≤ 3 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="14"> owned</label></summary><div class="body"><pre><code>int[] memo;                              // filled with -1
+int f(int i) {
+    if (i &gt;= n) return 0;                // base case
+    if (memo[i] != -1) return memo[i];
+    int skip = f(i + 1), take = a[i] + f(i + 2);
+    return memo[i] = Math.max(skip, take);
+}</code></pre></div></details>
+<details><summary>15. 0/1 knapsack in one array <span class="tag">≤ 3 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="15"> owned</label></summary><div class="body"><pre><code>boolean[] dp = new boolean[target + 1];
+dp[0] = true;
+for (int x : nums)
+    for (int s = target; s &gt;= x; s--)    // DOWNWARDS: each item once
+        dp[s] |= dp[s - x];</code></pre></div></details>
+<details><summary>16. LCS table <span class="tag">≤ 4 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="16"> owned</label></summary><div class="body"><pre><code>int[][] dp = new int[n + 1][m + 1];
+for (int i = 1; i &lt;= n; i++)
+    for (int j = 1; j &lt;= m; j++)
+        dp[i][j] = a.charAt(i-1) == b.charAt(j-1)
+                 ? dp[i-1][j-1] + 1
+                 : Math.max(dp[i-1][j], dp[i][j-1]);</code></pre></div></details>
+<details><summary>17. LIS in O(n log n) <span class="tag">≤ 3 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="17"> owned</label></summary><div class="body"><pre><code>int[] tails = new int[n]; int len = 0;
+for (int x : a) {
+    int i = Arrays.binarySearch(tails, 0, len, x);
+    if (i &lt; 0) i = -(i + 1);
+    tails[i] = x;
+    if (i == len) len++;
+}
+return len;</code></pre></div></details>
+<details><summary>18. Trie <span class="tag">≤ 5 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="18"> owned</label></summary><div class="body"><pre><code>class Node { Node[] next = new Node[26]; boolean end; }
+Node root = new Node();
+void insert(String w) {
+    Node c = root;
+    for (char ch : w.toCharArray()) {
+        if (c.next[ch - &#x27;a&#x27;] == null) c.next[ch - &#x27;a&#x27;] = new Node();
+        c = c.next[ch - &#x27;a&#x27;];
+    }
+    c.end = true;
+}
+boolean startsWith(String p) {
+    Node c = root;
+    for (char ch : p.toCharArray()) { c = c.next[ch - &#x27;a&#x27;]; if (c == null) return false; }
+    return true;
+}</code></pre></div></details>
+<details><summary>19. Two heaps (running median) <span class="tag">≤ 4 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="19"> owned</label></summary><div class="body"><pre><code>PriorityQueue&lt;Integer&gt; lo = new PriorityQueue&lt;&gt;(Collections.reverseOrder()); // max-heap
+PriorityQueue&lt;Integer&gt; hi = new PriorityQueue&lt;&gt;();                            // min-heap
+void add(int x) {
+    lo.offer(x); hi.offer(lo.poll());    // pass the largest of the low half up
+    if (hi.size() &gt; lo.size()) lo.offer(hi.poll());
+}
+double median() {
+    return lo.size() &gt; hi.size() ? lo.peek() : (lo.peek() + hi.peek()) / 2.0;
+}</code></pre></div></details>
+<details><summary>20. Fenwick tree (BIT) <span class="tag">≤ 4 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="20"> owned</label></summary><div class="body"><pre><code>int[] bit = new int[n + 1];               // 1-indexed
+void add(int i, int delta) { for (; i &lt;= n; i += i &amp; -i) bit[i] += delta; }
+int prefix(int i) { int s = 0; for (; i &gt; 0; i -= i &amp; -i) s += bit[i]; return s; }
+int rangeSum(int l, int r) { return prefix(r) - prefix(l - 1); }</code></pre></div></details>
+<details><summary>21. KMP prefix function <span class="tag">≤ 5 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="21"> owned</label></summary><div class="body"><pre><code>int[] pi = new int[p.length()];         // longest proper prefix == suffix
+for (int i = 1, k = 0; i &lt; p.length(); i++) {
+    while (k &gt; 0 &amp;&amp; p.charAt(i) != p.charAt(k)) k = pi[k - 1];
+    if (p.charAt(i) == p.charAt(k)) k++;
+    pi[i] = k;
+}
+// search: run the same loop over text, comparing with p; k == p.length() -&gt; match</code></pre></div></details>
+<details><summary>22. LRU cache <span class="tag">≤ 15 min</span><label class="own" onclick="event.stopPropagation()"><input type="checkbox" data-tpl="22"> owned</label></summary><div class="body"><pre><code>class LRU extends LinkedHashMap&lt;Integer,Integer&gt; {   // interview: also know the
+    int cap;                                           // HashMap + doubly-linked-list version
+    LRU(int cap) { super(16, 0.75f, true); this.cap = cap; }   // accessOrder = true
+    protected boolean removeEldestEntry(Map.Entry&lt;Integer,Integer&gt; e) { return size() &gt; cap; }
+    int get(int k) { return getOrDefault(k, -1); }
+    void put(int k, int v) { super.put(k, v); }
+}</code></pre></div></details>
+</section>
+
+<section id="mock">
+<h2>11. Weekly review &amp; mock interviews</h2>
+<h3>Review checkpoints (days 4, 8 and 12, 45 min, in the evening slot)</h3>
+<ol>
+ <li>Re-read your mistake log and pattern cards (10 min).</li>
+ <li>Recognition drill: take 10 random problem titles from <i>earlier</i> days. For each, say the pattern and the first step in 30 seconds. Check against the file's category (10 min).</li>
+ <li>One mock (below).</li>
+</ol>
+<h3>Mock protocol</h3>
+<ul>
+ <li>Pick one <b>unseen</b> Medium (LeetCode random, or a stretch problem not yet opened). Timer: 35 min.</li>
+ <li><b>Talk aloud</b> the whole time, or record yourself. Interviews grade communication as much as code.</li>
+ <li>Script: restate → examples → brute force + complexity → better idea → code → dry-run → complexity → edge cases.</li>
+ <li>After: score yourself 1–4 on <i>understanding, approach, code, testing, communication</i>. Write the weakest one down; focus on it the next day.</li>
+ <li>Days 8 and 12: do the mock with a friend or a mock-interview site if you can. A real listener matters.</li>
+</ul>
+<h3>Numbers to watch (not “problems solved”)</h3>
+<div class="tablewrap"><table>
+<tr><th>Metric</th><th>Target by day 12</th></tr>
+<tr><td>Core problems ★ Mastered</td><td>≥ 35% (days 1–5; the rest complete after the sprint)</td></tr>
+<tr><td>Core problems solved at least once</td><td>≥ 90%</td></tr>
+<tr><td>Recognition drill score</td><td>≥ 8 / 10</td></tr>
+<tr><td>Unseen Medium solved in 35 min</td><td>≥ 2 out of 3</td></tr>
+<tr><td>Templates owned</td><td>all except Fenwick tree and KMP</td></tr>
+</table></div>
+</section>
+
+<section id="faq">
+<h2>12. FAQ</h2>
+<details><summary>How many problems do I really need?</summary><div class="body">Around 150–200 problems done <b>deeply</b> (with revision) beat 500 done once. In 12 days, ~100 core problems with revision is the realistic maximum. Add the stretch problems and mixed practice after the sprint.</div></details>
+<details><summary>I forget problems I solved a month ago. Is something wrong with me?</summary><div class="body">No. Everyone forgets on a predictable curve. That is exactly why the tracker brings problems back after 1, 3 and 7 days. After the last successful recall, they last for weeks; a 20-minute daily revision after the sprint keeps them.</div></details>
+<details><summary>Should I memorise solutions?</summary><div class="body">Memorise <b>templates</b> (binary search, BFS, union-find, …) so you never waste time on mechanics. Don't memorise problem solutions; memorise the <b>one-line insight</b> (“valid iff len − maxFreq ≤ k”). The insight plus the template rebuilds the solution.</div></details>
+<details><summary>I can't solve a problem even after 20 minutes. What now?</summary><div class="body">In the sprint, use the hint ladder from minute 15, then rebuild from blank and mark “Needed help”. It comes back tomorrow. Being stuck is useful only while you're producing new ideas; after that, learn and move on.</div></details>
+<details><summary>Should I keep reading the Mastery Guide?</summary><div class="body">Use it as a dictionary: open the relevant pattern section when you start a new stage (15 minutes), and when you're stuck at rung 2–3 of the hint ladder. Don't read it cover to cover again.</div></details>
+<details><summary>Is ~9 hours a day too much?</summary><div class="body">It is the upper limit for useful focus. Take a 5-minute break every 50 minutes, keep the lunch walk and the 7–8 hours of sleep. If you are exhausted by day 5, take that evening off: a tired brain doesn't store anything.</div></details>
+<details><summary>What if I miss a day?</summary><div class="body">On return, do the revision block as normal, then the missed day's core problems; push its stretch problems to after the sprint. Days 13–14 are your buffer.</div></details>
+<details><summary>When do I know I'm ready for interviews?</summary><div class="body">When you meet the “interview ready” row in section 4 on two separate days. Not when you have “covered everything” – nobody covers everything.</div></details>
+</section>
+
+</main>
+<footer>12-day sprint plan for the google3months / topicwisequestions problem set. Reference material: DSA_Mastery_Guide.html.</footer>
+
+<div id="statusbar"><div class="in">
+  <div class="row1"><a href="#tracker" id="sb-day">Sprint not started</a><span><button id="sb-undo" disabled>↶ Undo</button></span></div>
+  <div class="bar" id="sb-bar"></div>
+  <div class="row2" id="sb-legend"></div>
+</div></div>
+<script>
+var DATA = [{"w":1,"n":"Arrays, hashing, prefix sums, two pointers","g":"Trade memory for speed; prefix sums; move the pointer that cannot improve.","p":[{"lc":1,"t":"Two Sum","lv":"Easy","f":"d01_arr_hashmap/C01_LC0001_TwoSum.java","core":true,"ext":true},{"lc":49,"t":"Group Anagrams","lv":"Medium","f":"d01_arr_hashmap/C02_LC0049_GroupAnagrams.java","core":true},{"lc":128,"t":"Longest Consecutive Sequence","lv":"Medium","f":"d01_arr_hashmap/C03_LC0128_LongestConsecutiveSequence.java","core":true},{"lc":238,"t":"Product Of Array Except Self","lv":"Medium","f":"d01_arr_hashmap/C04_LC0238_ProductOfArrayExceptSelf.java","core":true},{"lc":560,"t":"Subarray Sum Equals K","lv":"Medium","f":"d01_arr_hashmap/C05_LC0560_SubarraySumEqualsK.java","core":true},{"lc":525,"t":"Contiguous Array","lv":"Medium","f":"d01_arr_hashmap/C06_LC0525_ContiguousArray.java","core":true},{"lc":167,"t":"Two Sum II Input Array Is Sorted","lv":"Medium","f":"d01_arr_hashmap/C07_LC0167_TwoSumIIInputArrayIsSorted.java","core":true},{"lc":15,"t":"Three Sum","lv":"Medium","f":"d01_arr_hashmap/C08_LC0015_ThreeSum.java","core":true},{"lc":11,"t":"Container With Most Water","lv":"Medium","f":"d01_arr_hashmap/C09_LC0011_ContainerWithMostWater.java","core":true},{"lc":42,"t":"Trapping Rain Water","lv":"Hard","f":"d01_arr_hashmap/C10_LC0042_TrappingRainWater.java","core":true},{"lc":974,"t":"Subarray Sums Divisible By K","lv":"Medium","f":"d01_arr_hashmap/S01_LC0974_SubarraySumsDivisibleByK.java","core":false},{"lc":41,"t":"First Missing Positive","lv":"Hard","f":"d01_arr_hashmap/S02_LC0041_FirstMissingPositive.java","core":false}]},{"w":2,"n":"Sliding window, binary search","g":"Grow right, shrink left; one lower-bound template.","p":[{"lc":704,"t":"Binary Search","lv":"Easy","f":"d02_slidingwindow_binsearch/C01_LC0704_BinarySearch.java","core":true,"ext":true},{"lc":3,"t":"Longest Substring Without Repeating","lv":"Medium","f":"d02_slidingwindow_binsearch/C02_LC0003_LongestSubstringWithoutRepeating.java","core":true},{"lc":424,"t":"Longest Repeating Character Replacement","lv":"Medium","f":"d02_slidingwindow_binsearch/C03_LC0424_LongestRepeatingCharacterReplacement.java","core":true},{"lc":209,"t":"Minimum Size Subarray Sum","lv":"Medium","f":"d02_slidingwindow_binsearch/C04_LC0209_MinimumSizeSubarraySum.java","core":true},{"lc":34,"t":"Find First And Last Position In Sorted Array","lv":"Medium","f":"d02_slidingwindow_binsearch/C05_LC0034_FindFirstAndLastPositionInSortedArray.java","core":true},{"lc":33,"t":"Search In Rotated Sorted Array","lv":"Medium","f":"d02_slidingwindow_binsearch/C06_LC0033_SearchInRotatedSortedArray.java","core":true},{"lc":153,"t":"Find Minimum In Rotated Sorted Array","lv":"Medium","f":"d02_slidingwindow_binsearch/C07_LC0153_FindMinimumInRotatedSortedArray.java","core":true},{"lc":162,"t":"Find Peak Element","lv":"Medium","f":"d02_slidingwindow_binsearch/C08_LC0162_FindPeakElement.java","core":true},{"lc":76,"t":"Minimum Window Substring","lv":"Hard","f":"d02_slidingwindow_binsearch/C09_LC0076_MinimumWindowSubstring.java","core":true},{"lc":4,"t":"Median Of Two Sorted Arrays","lv":"Hard","f":"d02_slidingwindow_binsearch/S01_LC0004_MedianOfTwoSortedArrays.java","core":false}]},{"w":3,"n":"Binary search on the answer, stacks","g":"Monotone yes/no check; nearest greater/smaller with a monotonic stack.","p":[{"lc":20,"t":"Valid Parentheses","lv":"Easy","f":"d03_binarysearch_stack/C01_LC0020_ValidParentheses.java","core":true,"ext":true},{"lc":875,"t":"Koko Eating Bananas","lv":"Medium","f":"d03_binarysearch_stack/C02_LC0875_KokoEatingBananas.java","core":true},{"lc":1011,"t":"Capacity To Ship Packages Within D Days","lv":"Medium","f":"d03_binarysearch_stack/C03_LC1011_CapacityToShipPackagesWithinDDays.java","core":true},{"lc":150,"t":"Evaluate Reverse Polish Notation","lv":"Medium","f":"d03_binarysearch_stack/C04_LC0150_EvaluateReversePolishNotation.java","core":true},{"lc":739,"t":"Daily Temperatures","lv":"Medium","f":"d03_binarysearch_stack/C05_LC0739_DailyTemperatures.java","core":true},{"lc":410,"t":"Split Array Largest Sum","lv":"Hard","f":"d03_binarysearch_stack/C06_LC0410_SplitArrayLargestSum.java","core":true},{"lc":239,"t":"Sliding Window Maximum","lv":"Hard","f":"d03_binarysearch_stack/C07_LC0239_SlidingWindowMaximum.java","core":true},{"lc":84,"t":"Largest Rectangle In Histogram","lv":"Hard","f":"d03_binarysearch_stack/C08_LC0084_LargestRectangleInHistogram.java","core":true},{"lc":394,"t":"Decode String","lv":"Medium","f":"d03_binarysearch_stack/S01_LC0394_DecodeString.java","core":false},{"lc":402,"t":"Remove K Digits","lv":"Medium","f":"d03_binarysearch_stack/S02_LC0402_RemoveKDigits.java","core":false},{"lc":901,"t":"Online Stock Span","lv":"Medium","f":"d03_binarysearch_stack/S03_LC0901_OnlineStockSpan.java","core":false}]},{"w":4,"n":"Heap, intervals, linked-list basics","g":"Keep the current best cheaply; sort intervals and sweep.","p":[{"lc":206,"t":"Reverse Linked List","lv":"Easy","f":"d04_heap_intervals/C01_LC0206_ReverseLinkedList.java","core":true,"ext":true},{"lc":21,"t":"Merge Two Sorted Lists","lv":"Easy","f":"d04_heap_intervals/C02_LC0021_MergeTwoSortedLists.java","core":true,"ext":true},{"lc":347,"t":"Top K Frequent Elements","lv":"Medium","f":"d04_heap_intervals/C03_LC0347_TopKFrequentElements.java","core":true},{"lc":215,"t":"Kth Largest Element In An Array","lv":"Medium","f":"d04_heap_intervals/C04_LC0215_KthLargestElementInAnArray.java","core":true},{"lc":56,"t":"Merge Intervals","lv":"Medium","f":"d04_heap_intervals/C05_LC0056_MergeIntervals.java","core":true},{"lc":57,"t":"Insert Interval","lv":"Medium","f":"d04_heap_intervals/C06_LC0057_InsertInterval.java","core":true},{"lc":253,"t":"Meeting Rooms II","lv":"Medium","f":"d04_heap_intervals/C07_LC0253_MeetingRoomsII.java","core":true},{"lc":23,"t":"Merge K Sorted Lists","lv":"Hard","f":"d04_heap_intervals/C08_LC0023_MergeKSortedLists.java","core":true},{"lc":295,"t":"Find Median from Data Stream","lv":"Hard","f":"d04_heap_intervals/C09_LC0295_FindMedianFromDataStream.java","core":true,"ext":true},{"lc":692,"t":"Top K Frequent Words","lv":"Medium","f":"d04_heap_intervals/S01_LC0692_TopKFrequentWords.java","core":false},{"lc":1882,"t":"Process Tasks Using Servers","lv":"Medium","f":"d04_heap_intervals/S02_LC1882_ProcessTasksUsingServers.java","core":false},{"lc":1353,"t":"Maximum Number Of Events That Can Be Attended","lv":"Medium","f":"d04_heap_intervals/S03_LC1353_MaximumNumberOfEventsThatCanBeAttended.java","core":false},{"lc":1235,"t":"Maximum Profit In Job Scheduling","lv":"Hard","f":"d04_heap_intervals/S04_LC1235_MaximumProfitInJobScheduling.java","core":false}]},{"w":5,"n":"Linked list, tree basics","g":"Dummy head, fast/slow, reverse; what do children return?","p":[{"lc":104,"t":"Maximum Depth of Binary Tree","lv":"Easy","f":"d05_linkedlist_tree/C01_LC0104_MaximumDepthOfBinaryTree.java","core":true,"ext":true},{"lc":226,"t":"Invert Binary Tree","lv":"Easy","f":"d05_linkedlist_tree/C02_LC0226_InvertBinaryTree.java","core":true,"ext":true},{"lc":2,"t":"Add Two Numbers","lv":"Medium","f":"d05_linkedlist_tree/C03_LC0002_AddTwoNumbers.java","core":true},{"lc":19,"t":"Remove Nth Node From End Of List","lv":"Medium","f":"d05_linkedlist_tree/C04_LC0019_RemoveNthNodeFromEndOfList.java","core":true},{"lc":92,"t":"Reverse Linked List II","lv":"Medium","f":"d05_linkedlist_tree/C05_LC0092_ReverseLinkedListII.java","core":true},{"lc":143,"t":"Reorder List","lv":"Medium","f":"d05_linkedlist_tree/C06_LC0143_ReorderList.java","core":true},{"lc":142,"t":"Linked List Cycle II","lv":"Medium","f":"d05_linkedlist_tree/C07_LC0142_LinkedListCycleII.java","core":true},{"lc":102,"t":"Binary Tree Level Order Traversal","lv":"Medium","f":"d05_linkedlist_tree/C08_LC0102_BinaryTreeLevelOrderTraversal.java","core":true},{"lc":25,"t":"Reverse Nodes In K Group","lv":"Hard","f":"d05_linkedlist_tree/C09_LC0025_ReverseNodesInKGroup.java","core":true}]},{"w":6,"n":"Trees, BST, trie","g":"Pass info down, return info up; BST order; prefix tree.","p":[{"lc":199,"t":"Binary Tree Right Side View","lv":"Medium","f":"d06_tree_bst_trie/C01_LC0199_BinaryTreeRightSideView.java","core":true},{"lc":98,"t":"Validate Binary Search Tree","lv":"Medium","f":"d06_tree_bst_trie/C02_LC0098_ValidateBinarySearchTree.java","core":true},{"lc":235,"t":"Lowest Common Ancestor Of BST","lv":"Medium","f":"d06_tree_bst_trie/C03_LC0235_LowestCommonAncestorOfBST.java","core":true},{"lc":113,"t":"Path Sum II","lv":"Medium","f":"d06_tree_bst_trie/C04_LC0113_PathSumII.java","core":true},{"lc":437,"t":"Path Sum III","lv":"Medium","f":"d06_tree_bst_trie/C05_LC0437_PathSumIII.java","core":true},{"lc":208,"t":"Implement Trie (Prefix Tree)","lv":"Medium","f":"d06_tree_bst_trie/C06_LC0208_ImplementTriePrefixTree.java","core":true,"ext":true},{"lc":124,"t":"Binary Tree Maximum Path Sum","lv":"Hard","f":"d06_tree_bst_trie/C07_LC0124_BinaryTreeMaximumPathSum.java","core":true},{"lc":114,"t":"Flatten Binary Tree To Linked List","lv":"Medium","f":"d06_tree_bst_trie/S01_LC0114_FlattenBinaryTreeToLinkedList.java","core":false}]},{"w":7,"n":"Graphs: BFS / DFS, topological sort","g":"Spot the graph; BFS for fewest steps; dependencies = topo sort.","p":[{"lc":200,"t":"Number Of Islands","lv":"Medium","f":"d07_graph_bfs_dfs/C01_LC0200_NumberOfIslands.java","core":true},{"lc":994,"t":"Rotting Oranges","lv":"Medium","f":"d07_graph_bfs_dfs/C02_LC0994_RottingOranges.java","core":true},{"lc":133,"t":"Clone Graph","lv":"Medium","f":"d07_graph_bfs_dfs/C03_LC0133_CloneGraph.java","core":true,"ext":true},{"lc":417,"t":"Pacific Atlantic Water Flow","lv":"Medium","f":"d07_graph_bfs_dfs/C04_LC0417_PacificAtlanticWaterFlow.java","core":true},{"lc":1091,"t":"Shortest Path In Binary Matrix","lv":"Medium","f":"d07_graph_bfs_dfs/C05_LC1091_ShortestPathInBinaryMatrix.java","core":true},{"lc":130,"t":"Surrounded Regions","lv":"Medium","f":"d07_graph_bfs_dfs/C06_LC0130_SurroundedRegions.java","core":true},{"lc":207,"t":"Course Schedule","lv":"Medium","f":"d07_graph_bfs_dfs/C07_LC0207_CourseSchedule.java","core":true},{"lc":210,"t":"Course Schedule II","lv":"Medium","f":"d07_graph_bfs_dfs/C08_LC0210_CourseScheduleII.java","core":true},{"lc":127,"t":"Word Ladder","lv":"Hard","f":"d07_graph_bfs_dfs/C09_LC0127_WordLadder.java","core":true},{"lc":269,"t":"Alien Dictionary","lv":"Hard","f":"d07_graph_bfs_dfs/S01_LC0269_AlienDictionary.java","core":false}]},{"w":8,"n":"Union-find, Dijkstra, backtracking intro","g":"Groups, weighted shortest paths; choose / explore / un-choose.","p":[{"lc":547,"t":"Number Of Provinces","lv":"Medium","f":"d08_unionfind_dijkstra/C01_LC0547_NumberOfProvinces.java","core":true},{"lc":721,"t":"Accounts Merge","lv":"Medium","f":"d08_unionfind_dijkstra/C02_LC0721_AccountsMerge.java","core":true},{"lc":1584,"t":"Min Cost To Connect All Points","lv":"Medium","f":"d08_unionfind_dijkstra/C03_LC1584_MinCostToConnectAllPoints.java","core":true},{"lc":743,"t":"Network Delay Time","lv":"Medium","f":"d08_unionfind_dijkstra/C04_LC0743_NetworkDelayTime.java","core":true},{"lc":787,"t":"Cheapest Flights Within K Stops","lv":"Medium","f":"d08_unionfind_dijkstra/C05_LC0787_CheapestFlightsWithinKStops.java","core":true},{"lc":78,"t":"Subsets","lv":"Medium","f":"d08_unionfind_dijkstra/C06_LC0078_Subsets.java","core":true},{"lc":90,"t":"Subsets II","lv":"Medium","f":"d08_unionfind_dijkstra/C07_LC0090_SubsetsII.java","core":true},{"lc":46,"t":"Permutations","lv":"Medium","f":"d08_unionfind_dijkstra/C08_LC0046_Permutations.java","core":true},{"lc":990,"t":"Satisfiability Of Equality Equations","lv":"Medium","f":"d08_unionfind_dijkstra/S01_LC0990_SatisfiabilityOfEqualityEquations.java","core":false},{"lc":1631,"t":"Path With Minimum Effort","lv":"Medium","f":"d08_unionfind_dijkstra/S02_LC1631_PathWithMinimumEffort.java","core":false}]},{"w":9,"n":"Backtracking, DP introduction","g":"Prune early, skip duplicates; recursion + memo = DP.","p":[{"lc":70,"t":"Climbing Stairs","lv":"Easy","f":"d09_backtracking_dp/C01_LC0070_ClimbingStairs.java","core":true,"ext":true},{"lc":39,"t":"Combination Sum","lv":"Medium","f":"d09_backtracking_dp/C02_LC0039_CombinationSum.java","core":true},{"lc":40,"t":"Combination Sum II","lv":"Medium","f":"d09_backtracking_dp/C03_LC0040_CombinationSumII.java","core":true},{"lc":22,"t":"Generate Parentheses","lv":"Medium","f":"d09_backtracking_dp/C04_LC0022_GenerateParentheses.java","core":true},{"lc":17,"t":"Letter Combinations Of Phone Number","lv":"Medium","f":"d09_backtracking_dp/C05_LC0017_LetterCombinationsOfPhoneNumber.java","core":true},{"lc":79,"t":"Word Search","lv":"Medium","f":"d09_backtracking_dp/C06_LC0079_WordSearch.java","core":true},{"lc":131,"t":"Palindrome Partitioning","lv":"Medium","f":"d09_backtracking_dp/C07_LC0131_PalindromePartitioning.java","core":true},{"lc":198,"t":"House Robber","lv":"Medium","f":"d09_backtracking_dp/C08_LC0198_HouseRobber.java","core":true},{"lc":51,"t":"N Queens","lv":"Hard","f":"d09_backtracking_dp/S01_LC0051_NQueens.java","core":false}]},{"w":10,"n":"DP: 1-D, grid, knapsack","g":"State, meaning, transition, base, answer; loop order matters.","p":[{"lc":213,"t":"House Robber II","lv":"Medium","f":"d10_dp_1d_grid/C01_LC0213_HouseRobberII.java","core":true},{"lc":53,"t":"Maximum Subarray","lv":"Medium","f":"d10_dp_1d_grid/C02_LC0053_MaximumSubarray.java","core":true},{"lc":152,"t":"Maximum Product Subarray","lv":"Medium","f":"d10_dp_1d_grid/C03_LC0152_MaximumProductSubarray.java","core":true},{"lc":91,"t":"Decode Ways","lv":"Medium","f":"d10_dp_1d_grid/C04_LC0091_DecodeWays.java","core":true},{"lc":62,"t":"Unique Paths","lv":"Medium","f":"d10_dp_1d_grid/C05_LC0062_UniquePaths.java","core":true},{"lc":64,"t":"Minimum Path Sum","lv":"Medium","f":"d10_dp_1d_grid/C06_LC0064_MinimumPathSum.java","core":true},{"lc":322,"t":"Coin Change","lv":"Medium","f":"d10_dp_1d_grid/C07_LC0322_CoinChange.java","core":true},{"lc":518,"t":"Coin Change II","lv":"Medium","f":"d10_dp_1d_grid/C08_LC0518_CoinChangeII.java","core":true},{"lc":416,"t":"Partition Equal Subset Sum","lv":"Medium","f":"d10_dp_1d_grid/C09_LC0416_PartitionEqualSubsetSum.java","core":true},{"lc":221,"t":"Maximal Square","lv":"Medium","f":"d10_dp_1d_grid/S01_LC0221_MaximalSquare.java","core":false},{"lc":279,"t":"Perfect Squares","lv":"Medium","f":"d10_dp_1d_grid/S02_LC0279_PerfectSquares.java","core":false},{"lc":174,"t":"Dungeon Game","lv":"Hard","f":"d10_dp_1d_grid/S03_LC0174_DungeonGame.java","core":false}]},{"w":11,"n":"DP on strings, LIS, design","g":"(i, j) tables, LIS tails; combine structures for O(1) operations.","p":[{"lc":139,"t":"Word Break","lv":"Medium","f":"d11_dp_strings_design/C01_LC0139_WordBreak.java","core":true},{"lc":1143,"t":"Longest Common Subsequence","lv":"Medium","f":"d11_dp_strings_design/C02_LC1143_LongestCommonSubsequence.java","core":true},{"lc":72,"t":"Edit Distance","lv":"Medium","f":"d11_dp_strings_design/C03_LC0072_EditDistance.java","core":true},{"lc":300,"t":"Longest Increasing Subsequence","lv":"Medium","f":"d11_dp_strings_design/C04_LC0300_LongestIncreasingSubsequence.java","core":true,"ext":true},{"lc":146,"t":"LRU Cache","lv":"Medium","f":"d11_dp_strings_design/C05_LC0146_LRUCache.java","core":true},{"lc":155,"t":"Min Stack","lv":"Medium","f":"d11_dp_strings_design/C06_LC0155_MinStack.java","core":true},{"lc":380,"t":"Insert Delete Get Random O1","lv":"Medium","f":"d11_dp_strings_design/C07_LC0380_InsertDeleteGetRandomO1.java","core":true},{"lc":528,"t":"Random Pick With Weight","lv":"Medium","f":"d11_dp_strings_design/S01_LC0528_RandomPickWithWeight.java","core":false},{"lc":354,"t":"Russian Doll Envelopes","lv":"Hard","f":"d11_dp_strings_design/S02_LC0354_RussianDollEnvelopes.java","core":false},{"lc":115,"t":"Distinct Subsequences","lv":"Hard","f":"d11_dp_strings_design/S03_LC0115_DistinctSubsequences.java","core":false},{"lc":10,"t":"Regular Expression Matching","lv":"Hard","f":"d11_dp_strings_design/S04_LC0010_RegularExpressionMatching.java","core":false},{"lc":460,"t":"LFU Cache","lv":"Hard","f":"d11_dp_strings_design/S05_LC0460_LFUCache.java","core":false}]},{"w":12,"n":"Greedy, bits, math, matrix","g":"Prove greedy; XOR tricks; in-place index tricks. Evening: final mock.","p":[{"lc":121,"t":"Best Time to Buy and Sell Stock","lv":"Easy","f":"d12_greedy_bits_math/C01_LC0121_BestTimeToBuyAndSellStock.java","core":true,"ext":true},{"lc":122,"t":"Best Time To Buy And Sell Stock II","lv":"Medium","f":"d12_greedy_bits_math/C02_LC0122_BestTimeToBuyAndSellStockII.java","core":true},{"lc":55,"t":"Jump Game","lv":"Medium","f":"d12_greedy_bits_math/C03_LC0055_JumpGame.java","core":true},{"lc":134,"t":"Gas Station","lv":"Medium","f":"d12_greedy_bits_math/C04_LC0134_GasStation.java","core":true},{"lc":621,"t":"Task Scheduler","lv":"Medium","f":"d12_greedy_bits_math/C05_LC0621_TaskScheduler.java","core":true},{"lc":371,"t":"Sum Of Two Integers","lv":"Medium","f":"d12_greedy_bits_math/C06_LC0371_SumOfTwoIntegers.java","core":true},{"lc":50,"t":"Pow XN","lv":"Medium","f":"d12_greedy_bits_math/C07_LC0050_PowXN.java","core":true},{"lc":48,"t":"Rotate Image","lv":"Medium","f":"d12_greedy_bits_math/C08_LC0048_RotateImage.java","core":true},{"lc":54,"t":"Spiral Matrix","lv":"Medium","f":"d12_greedy_bits_math/C09_LC0054_SpiralMatrix.java","core":true},{"lc":73,"t":"Set Matrix Zeroes","lv":"Medium","f":"d12_greedy_bits_math/C10_LC0073_SetMatrixZeroes.java","core":true},{"lc":28,"t":"Find the Index of the First Occurrence in a String","lv":"Easy","f":"d12_greedy_bits_math/S01_LC0028_FindTheIndexOfTheFirstOccurrenceInAString.java","core":false,"ext":true},{"lc":179,"t":"Largest Number","lv":"Medium","f":"d12_greedy_bits_math/S02_LC0179_LargestNumber.java","core":false},{"lc":421,"t":"Maximum XOR Of Two Numbers In An Array","lv":"Medium","f":"d12_greedy_bits_math/S03_LC0421_MaximumXOROfTwoNumbersInAnArray.java","core":false},{"lc":172,"t":"Factorial Trailing Zeroes","lv":"Medium","f":"d12_greedy_bits_math/S04_LC0172_FactorialTrailingZeroes.java","core":false},{"lc":204,"t":"Count Primes","lv":"Medium","f":"d12_greedy_bits_math/S05_LC0204_CountPrimes.java","core":false},{"lc":31,"t":"Next Permutation","lv":"Medium","f":"d12_greedy_bits_math/S06_LC0031_NextPermutation.java","core":false},{"lc":189,"t":"Rotate Array","lv":"Medium","f":"d12_greedy_bits_math/S07_LC0189_RotateArray.java","core":false},{"lc":287,"t":"Find The Duplicate Number","lv":"Medium","f":"d12_greedy_bits_math/S08_LC0287_FindTheDuplicateNumber.java","core":false},{"lc":75,"t":"Sort Colors","lv":"Medium","f":"d12_greedy_bits_math/S09_LC0075_SortColors.java","core":false},{"lc":307,"t":"Range Sum Query - Mutable","lv":"Medium","f":"d12_greedy_bits_math/S10_LC0307_RangeSumQueryMutable.java","core":false,"ext":true},{"lc":877,"t":"Stone Game","lv":"Medium","f":"d12_greedy_bits_math/S11_LC0877_StoneGame.java","core":false},{"lc":312,"t":"Burst Balloons","lv":"Hard","f":"d12_greedy_bits_math/S12_LC0312_BurstBalloons.java","core":false}]}];
+(function(){
+  var btn=document.getElementById('theme-toggle');
+  function paint(){btn.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀️ Light':'🌙 Dark';}
+  paint();
+  btn.addEventListener('click',function(){
+    var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',n);
+    try{localStorage.setItem('dsa-theme',n)}catch(e){}
+    paint();
+  });
+
+  // state per problem: {s: step 0..4, d: date of last action, last: 'ok'|'help', ok: #cold solves, help: #help}
+  // step 1..3 = in revision (next review after GAP[step] days), 4 = mastered
+  var KEY='dsa-sprint-v1', START='dsa-sprint-start', GAP=[0,1,3,7], DAYS=12;
+  var S={}, start=null, filter='all', undo=null, flashLc=null;
+  function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+                  try{start=localStorage.getItem(START)}catch(e){start=null}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S)); if(start)localStorage.setItem(START,start); else localStorage.removeItem(START)}catch(e){}}
+  function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function parse(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+  function plural(n,w){return n+' '+w+(n===1?'':'s')}
+  function info(lc){
+    var x=S[lc]; if(!x||!x.s) return {k:'new',label:'Not started'};
+    if(x.s>=4) return {k:'done',label:'★ Mastered'};
+    var due=parse(x.d); due.setDate(due.getDate()+GAP[x.s]);
+    var days=Math.round((due-today())/864e5);
+    if(days<=0) return {k:'due',label:'⏰ Due today'};
+    var when=days===1?'tomorrow':'in '+days+' days';
+    if(x.last==='help') return {k:'help',label:'↺ Redo '+when};
+    return {k:'wait',label:'✔ Solved · review '+when};
+  }
+  // what each button will do for this problem right now
+  function okHint(lc){
+    var x=S[lc]||{s:0}, n=Math.min(x.s+1,4);
+    if(x.s>=4) return 'no hints · already mastered';
+    if(n>=4) return 'no hints · this makes it ★ mastered';
+    return 'no hints · next review in '+plural(GAP[n],'day');
+  }
+  function helpHint(lc){return 'used a hint / solution · redo tomorrow'}
+
+  function act(lc,ok){
+    undo={lc:lc,prev:S[lc]?JSON.parse(JSON.stringify(S[lc])):null,start:start};
+    if(!start) start=iso(today());
+    var x=S[lc]||{s:0,ok:0,help:0};
+    if(ok){ x.s=Math.min(x.s+1,4); x.ok=(x.ok||0)+1; x.last='ok'; }
+    else  { x.s=1; x.help=(x.help||0)+1; x.last='help'; }
+    x.d=iso(today()); S[lc]=x; flashLc=String(lc); save(); render();
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function segs(c,total){
+    function w(n){return (total?100*n/total:0).toFixed(2)+'%'}
+    return '<i class="m" style="width:'+w(c.done)+'"></i><i class="w" style="width:'+w(c.wait)+'"></i>'
+          +'<i class="h" style="width:'+w(c.help)+'"></i><i class="d" style="width:'+w(c.due)+'"></i>';
+  }
+  function render(){
+    var tot={new:0,wait:0,help:0,due:0,done:0}, all=0, core=0, coreDone=0, html='';
+    DATA.forEach(function(st){
+      var rows='', c={new:0,wait:0,help:0,due:0,done:0}, n=0;
+      st.p.forEach(function(p){
+        var i=info(p.lc), x=S[p.lc]; all++; n++; c[i.k]++; tot[i.k]++;
+        if(p.core){core++; if(i.k==='done')coreDone++;}
+        var show = filter==='all' || (filter==='due'&&i.k==='due') || (filter==='new'&&i.k==='new')
+                || (filter==='core'&&p.core) || (filter==='mastered'&&i.k==='done')
+                || (filter==='solved'&&i.k!=='new');
+        if(!show) return;
+        var hist = x&&x.s ? '<div class="hist">Solved cold '+plural(x.ok||0,'time')+' · needed help '+plural(x.help||0,'time')
+                 +' · last update '+esc(x.d)+'</div>' : '';
+        rows+='<div class="prob s-'+i.k+(flashLc===String(p.lc)?' flash':'')+'" id="lc'+p.lc+'"><div class="top">'
+          +'<span class="t">'+(i.k==='done'?'✓ ':'')+'LC '+p.lc+' · '+esc(p.t)+'</span>'
+          +'<span class="lv '+p.lv+'">'+p.lv+'</span>'
+          +(p.core?'<span class="tag g">core</span>':'<span class="tag">stretch</span>')
+          +(p.ext?'<span class="tag">external</span>':'')
+          +'<span class="st '+i.k+'">'+i.label+'</span></div>'
+          +'<div class="f">'+esc(p.f)+'</div>'+hist
+          +'<div class="act">'
+          +'<button class="ok" data-lc="'+p.lc+'" data-ok="1" title="I solved it from a blank file with no hints">'
+          +'<b>✔ Solved cold</b><small>'+okHint(p.lc)+'</small></button>'
+          +'<button class="no" data-lc="'+p.lc+'" data-ok="0" title="I needed a hint, the editorial or the solution">'
+          +'<b>↺ Needed help</b><small>'+helpHint(p.lc)+'</small></button>'
+          +'<a target="_blank" rel="noopener" href="https://leetcode.com/problemset/?search='+p.lc+'">Open ↗</a></div></div>';
+      });
+      if(rows) html+='<div class="stage"><h3>Day '+st.w+' · '+esc(st.n)+'</h3><div class="goal">'+esc(st.g)
+        +' — '+(n-c.new)+'/'+n+' started · '+c.done+' mastered</div><div class="bar">'+segs(c,n)+'</div>'+rows+'</div>';
+    });
+    if(!html) html='<p class="lead">Nothing here yet for this filter.</p>';
+    document.getElementById('roadmap').innerHTML=html;
+    var started=all-tot.new;
+    document.getElementById('stats').innerHTML='<div class="statgrid">'
+      +'<div><b>'+tot.due+'</b><span>due today</span></div>'
+      +'<div><b>'+started+'</b><span>started</span></div>'
+      +'<div><b>'+tot.done+'</b><span>mastered</span></div>'
+      +'<div><b>'+Math.round(100*coreDone/core)+'%</b><span>core mastered</span></div></div>'
+      +'<div class="bar">'+segs(tot,all)+'</div>'
+      +'<div class="lead" style="font-size:.85rem">'+all+' problems · '+core+' core · revision gaps 1 → 3 → 7 days</div>';
+    // sticky status bar
+    var dayTxt;
+    if(!start) dayTxt='Sprint not started · tap ✔ or ↺ on any problem to begin';
+    else {
+      var d=Math.floor((today()-parse(start))/864e5)+1;
+      if(d>DAYS) dayTxt='<b>Sprint finished</b> · maintenance mode';
+      else { var stg=DATA[d-1]; dayTxt='<b>Day '+d+' / '+DAYS+'</b> · '+esc(stg?stg.n:''); }
+    }
+    document.getElementById('sb-day').innerHTML=dayTxt;
+    document.getElementById('sb-bar').innerHTML=segs(tot,all);
+    document.getElementById('sb-legend').innerHTML=
+       '<span><span class="dot" style="background:var(--good)"></span>'+tot.done+' mastered</span>'
+      +'<span><span class="dot" style="background:var(--accent)"></span>'+tot.wait+' in revision</span>'
+      +'<span><span class="dot" style="background:var(--warn)"></span>'+tot.help+' to redo</span>'
+      +'<span><span class="dot" style="background:var(--bad)"></span>'+tot.due+' due today</span>'
+      +'<span><span class="dot" style="background:var(--line)"></span>'+tot.new+' not started</span>'
+      +'<span>· '+Math.round(100*started/all)+'% started</span>';
+    document.getElementById('sb-undo').disabled=!undo;
+    flashLc=null;
+  }
+  document.getElementById('roadmap').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-lc]'); if(!b) return;
+    act(b.getAttribute('data-lc'), b.getAttribute('data-ok')==='1');
+  });
+  document.getElementById('sb-undo').addEventListener('click',function(){
+    if(!undo) return;
+    if(undo.prev) S[undo.lc]=undo.prev; else delete S[undo.lc];
+    start=undo.start; flashLc=String(undo.lc); undo=null; save(); render();
+  });
+  document.getElementById('filters').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-f]'); if(!b) return;
+    filter=b.getAttribute('data-f');
+    [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});
+    render();
+  });
+  document.getElementById('exp').onclick=function(){
+    var t=JSON.stringify({p:S,start:start,t:tplState()});
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){alert('Backup copied. Paste it into a note.')},function(){prompt('Copy this backup:',t)});
+    else prompt('Copy this backup:',t);
+  };
+  document.getElementById('imp').onclick=function(){
+    var t=prompt('Paste your backup:'); if(!t) return;
+    try{var o=JSON.parse(t); S=o.p||{}; start=o.start||null; undo=null; save();
+        if(o.t){try{localStorage.setItem('dsa-tpl',JSON.stringify(o.t))}catch(e){} loadTpl();} render(); alert('Restored.');}
+    catch(e){alert('That does not look like a backup.');}
+  };
+  document.getElementById('rst').onclick=function(){
+    if(confirm('Erase all progress on this device?')){S={};start=null;undo=null;save();render();}
+  };
+  function tplState(){var o={};[].forEach.call(document.querySelectorAll('input[data-tpl]'),function(c){o[c.getAttribute('data-tpl')]=c.checked});return o}
+  function loadTpl(){var o={};try{o=JSON.parse(localStorage.getItem('dsa-tpl')||'{}')||{}}catch(e){}
+    [].forEach.call(document.querySelectorAll('input[data-tpl]'),function(c){c.checked=!!o[c.getAttribute('data-tpl')]})}
+  [].forEach.call(document.querySelectorAll('input[data-tpl]'),function(c){
+    c.addEventListener('change',function(){try{localStorage.setItem('dsa-tpl',JSON.stringify(tplState()))}catch(e){}});
+  });
+  load(); loadTpl(); render();
+})();
+</script>
+</body>
+</html>
